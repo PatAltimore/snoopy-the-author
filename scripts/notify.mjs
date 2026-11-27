@@ -1,0 +1,37 @@
+// Sends today's line to an ntfy topic. Run by .github/workflows/daily.yml.
+// Env: NTFY_TOPIC and SITE_URL (required unless DRY_RUN=true).
+import { readFile } from "node:fs/promises";
+import { pickLine, stripUrl } from "../pick.js";
+
+const topic = process.env.NTFY_TOPIC;
+const site = process.env.SITE_URL;
+const dry = process.env.DRY_RUN === "true";
+if (!dry && (!topic || !site)) {
+  console.error("NTFY_TOPIC and SITE_URL must be set");
+  process.exit(1);
+}
+
+const lines = JSON.parse(await readFile(new URL("../lines.json", import.meta.url), "utf8"));
+const line = pickLine(lines);
+
+const payload = {
+  topic,
+  title: "🐾 Snoopy the Author",
+  message: line.text,
+  click: site,
+  actions: [{ action: "view", label: "See the strip", url: stripUrl(line) }],
+};
+
+console.log(JSON.stringify({ ...payload, topic: topic ? "(set)" : "(unset)" }, null, 2));
+if (dry) process.exit(0);
+
+const res = await fetch("https://ntfy.sh", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(payload),
+});
+if (!res.ok) {
+  console.error(`ntfy responded ${res.status}: ${await res.text()}`);
+  process.exit(1);
+}
+console.log("Sent.");

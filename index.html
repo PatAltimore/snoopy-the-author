@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snoopy the Author</title>
+  <style>
+    :root { --bg:#fffdf5; --fg:#1d1d1f; --muted:#6b6b6b; --accent:#c8102e; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#16161a; --fg:#f2f2f2; --muted:#9a9a9a; --accent:#ff6b81; } }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
+           font:18px/1.5 Georgia, "Times New Roman", serif; }
+    main { max-width:34rem; padding:1.5rem 16px; }
+    h1 { font-size:.8rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); font-weight:normal; }
+    blockquote { margin:1rem 0; font-size:1.6rem; line-height:1.35; }
+    .meta { color:var(--muted); font-size:.9rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🐾 Snoopy the Author · <span id="date"></span></h1>
+    <blockquote id="line">Snoopy is writing…</blockquote>
+    <p class="meta" id="kind"></p>
+    <p><a id="strip" href="https://www.gocomics.com/peanuts" target="_blank" rel="noopener">Browse Peanuts on GoComics →</a></p>
+  </main>
+  <script type="module">
+    import { pickLine, stripUrl } from "./pick.js";
+    const lines = await (await fetch("./lines.json")).json();
+    const line = pickLine(lines);
+    document.getElementById("line").textContent = line.text;
+    document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel" : "Miscellaneous";
+    document.getElementById("date").textContent = new Date().toISOString().slice(0, 10);
+    const a = document.getElementById("strip");
+    a.href = stripUrl(line);
+    if (line.strip_date) a.textContent = "See the strip on GoComics →";
+  </script>
+</body>
+</html>

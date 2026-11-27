@@ -1,0 +1,30 @@
+name: Daily Snoopy notification
+
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 14:00 UTC; GitHub may run it up to ~30 min late
+  workflow_dispatch:
+
+permissions:
+  actions: write   # lets the keepalive step re-enable this workflow
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send notification
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node scripts/notify.mjs
+      # Scheduled workflows are disabled after 60 days without repo activity.
+      - name: Keepalive (best effort)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"
