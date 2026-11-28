@@ -208,10 +208,18 @@
     const line = lines.find(l => l.id === wanted) ?? pickLine(lines);
 
     // Header shows when the strip ran, not today's date.
+    // Lines that first appeared in the 1971 book (no newspaper strip) show the book instead.
     const date = stripDate(line);
     const dateEl = document.getElementById("date");
-    dateEl.textContent = date ?? "Strip date unknown";
-    if (date) dateEl.title = "Date this strip was published";
+    if (date) {
+      dateEl.textContent = date;
+      dateEl.title = "Date this strip was published";
+    } else if (line.book_page) {
+      dateEl.textContent = "1971 book";
+      dateEl.title = `From ${BOOK.title} (${BOOK.year})`;
+    } else {
+      dateEl.textContent = "Strip date unknown";
+    }
     document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel…" : "The world-famous author muses…";
     document.getElementById("cite").textContent = "Peanuts by Charles M. Schulz";
     const show = (id, href) => { const a = document.getElementById(id); a.href = href; a.hidden = false; };
