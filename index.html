@@ -330,7 +330,7 @@
       show("library", book.library);
     }
 
-    // Type the line onto the sheet at about 60 words per minute (5 letters a word -> ~200 ms a key),
+    // Type the line onto the sheet at about 120 words per minute,
     // with synthesized typewriter sounds. Browsers only allow sound after the visitor clicks or taps,
     // so sound starts on the first interaction or via the sound button.
     document.getElementById("line-sr").textContent = line.text;
@@ -396,8 +396,8 @@
       el.textContent += c;
       key(c === " ");
       if (i < chars.length) {
-        let delay = 140 + Math.random() * 70;             // ~175 ms a key; with pauses, ~60 wpm
-        if (/[.!?]/.test(c)) delay += 250; else if (/[,;:]/.test(c)) delay += 120;
+        let delay = 70 + Math.random() * 35;              // ~88 ms a key; with pauses, ~120 wpm
+        if (/[.!?]/.test(c)) delay += 125; else if (/[,;:]/.test(c)) delay += 60;
         setTimeout(tick, delay);
       } else {
         setTimeout(ding, 250);                             // end of line: carriage bell
