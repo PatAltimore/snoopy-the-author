@@ -97,22 +97,41 @@
               <stop offset="0" stop-color="var(--sky-top)"/>
               <stop offset="1" stop-color="var(--sky)"/>
             </linearGradient>
+            <!-- pen wobble: displaces strokes by low-frequency noise -->
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
           </defs>
           <rect width="400" height="230" fill="url(#skyG)"/>
           <!-- ground with sketchy grass tufts along the horizon -->
           <path fill="var(--grass)" d="M-5 176c70-3 140-2 210 0s140 2 200-1v60H-5z"/>
+          <g filter="url(#rough2)">
           <path class="ink" fill="none" stroke-width="1.2" d="M1 177l2-4M-0 177l2-7M0 177l-0-5M13 178l-2-5M12 178l0-10M22 180l-0-5M22 180l0-7M34 176l-3-7M32 176l1-5M34 176l1-6M47 177l0-5M46 177l1-9M45 177l-2-10M59 179l3-7M54 179l2-7M59 179l-1-6M70 179l-0-10M69 179l1-4M80 180l1-6M78 180l-2-7M79 180l2-4M79 180l-1-5M83 180l-0-4M95 180l-1-6M92 180l3-9M91 180l-2-5M91 180l1-7M92 180l-0-4M104 178l1-7M104 178l2-4M105 178l2-9M114 178l-2-6M117 178l-2-7M126 176l1-10M124 176l-1-5M127 176l1-10M140 176l-0-7M135 176l-1-5M136 176l-2-9M135 176l0-10M135 176l-3-7M260 179l-2-8M258 179l-3-6M255 179l-1-6M273 180l-1-8M274 180l-2-4M271 180l-0-6M274 180l-3-8M274 180l1-6M288 176l-0-9M284 176l-1-9M288 176l-1-10M285 176l1-10M284 176l-2-5M302 179l-0-8M304 179l0-5M298 179l1-9M309 179l2-9M307 179l-1-6M308 179l-1-8M322 177l2-8M320 177l2-9M318 177l0-5M322 177l1-9M334 177l0-8M333 177l0-7M336 177l0-5M343 177l2-7M346 177l1-7M354 178l-0-7M357 178l2-8M357 178l0-6M357 178l-2-9M364 178l-2-7M362 178l2-5M376 179l3-9M377 179l-1-10M378 179l2-10M376 179l0-7M386 177l-1-6M388 177l-1-8M388 177l3-6M386 177l-2-10M144 199l-1-4M153 199l-1-8M162 199l1-7M171 199l1-7M180 199l-0-8M189 199l0-6M198 199l-1-6M207 199l1-5M216 199l2-5M225 199l-2-5M234 199l-1-4M243 199l-1-6M252 199l-2-5M261 199l2-4"/>
           <!-- shadow under the house -->
           <path class="ink" fill="none" stroke-width="1.6" d="M128 200c30 3 120 3 150-1"/>
           <!-- a loose page drifting away -->
           <path class="ink" fill="var(--sheet)" d="M56 86l22-6 6 26-22 6z" stroke-width="2"/>
           <path class="ink" fill="none" d="M62 92l12-3M64 98l12-3" stroke-width="1.2"/>
+          </g>
           <!-- doghouse, side view: narrow body under a wide, flat-topped roof -->
-          <path class="ink" fill="var(--red)" d="M150 140h104l1 58c-35 2-70 2-105 0z"/>
-          <path class="ink" fill="none" stroke-width="1.8" d="M152 156c30-1 70 1 100 0M151 171c35 1 70-1 102 0M152 186c30 1 66-1 100 0"/>
-          <path class="ink" fill="var(--red)" d="M144 62c40-2 82-2 120 0 6 22 18 50 28 74l2 6c-60 3-120 3-180 0l2-6c10-24 22-52 28-74z"/>
-          <path class="ink" fill="none" stroke-width="1.8" d="M137 84c40 1 90-1 134 0M128 106c50 1 100-1 152 0M120 126c56 1 110-1 168 0"/>
-          <path class="ink" fill="none" stroke-width="2.4" d="M117 136c58 2 116 2 175 0"/>
+          <g filter="url(#rough)">
+            <!-- colour laid in slightly off the ink, like a quick fill -->
+            <path fill="var(--red)" transform="translate(1.5 1)" d="M151 141h102l1 56c-35 2-69 2-103 0z"/>
+            <path fill="var(--red)" transform="translate(-1.5 1)" d="M145 63c40-2 81-2 118 0 6 22 18 50 28 74l1 4c-59 3-118 3-177 0l2-4c10-24 22-52 28-74z"/>
+            <!-- ink: body -->
+            <path class="ink" fill="none" stroke-width="2.6" d="M151 141c-1 18 0 38-1 57 35 2 70 2 105 0 0-20-1-38 0-57"/>
+            <path class="ink" fill="none" stroke-width="1.6" d="M154 156c20-1 44 1 62 0M224 156.5c10 0 18-.5 26 0M153 171c30 1 58-1 86 0M244 171c3 0 6 0 8 0M155 186c26 1 50-1 72 0M234 185.5c7 0 12 .5 17 0"/>
+            <!-- ink: roof -->
+            <path class="ink" fill="none" stroke-width="2.8" d="M143 62c42-3 82-1 122 0"/>
+            <path class="ink" fill="none" stroke-width="2.6" d="M143 63c-6 22-18 50-28 74l-1 5c62 3 120 2 180-1l-2-5c-10-23-22-51-28-74"/>
+            <path class="ink" fill="none" stroke-width="1.6" d="M139 84c30 1 60-1 86 0M233 84.5c14 0 26-.5 36 0M131 106c46 1 84-1 118 0M256 105.5c8 0 16 .5 22 0M122 126c38 1 70-1 100 0M231 126c20 1 40-1 55 0"/>
+            <path class="ink" fill="none" stroke-width="2.2" d="M117 136c40 1.5 80 2 118 1M242 137c18 0 34-.5 50-1"/>
+          </g>
         </svg>
         <p class="caption" id="kind">Snoopy is writing…</p>
       </figure>
