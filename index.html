@@ -84,6 +84,7 @@
     @keyframes pop { to { transform: translateY(-3px) scale(1.15); } }
     .page-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
 
+    /* Reduced motion: the text still types out (it doesn't move), but nothing bounces or blinks. */
     @media (prefers-reduced-motion: reduce) {
       #line.typing::after, .typing-now .sfx { animation: none; }
     }
@@ -203,7 +204,8 @@
       a.hidden = false;
     }
 
-    // Type the line out like a typewriter (instantly if reduced motion is preferred).
+    // Type the line out like a typewriter. This runs even when reduced motion is preferred:
+    // revealing text isn't movement; the bouncing "tap"s are switched off in CSS instead.
     const el = document.getElementById("line");
     const scene = document.querySelector(".scene");
     const pageLines = [...document.querySelectorAll(".page-line")];
@@ -211,9 +213,7 @@
     const fillPage = p => pageLines.forEach((l, k) =>
       l.style.strokeDashoffset = 1 - Math.min(1, Math.max(0, p * pageLines.length - k)));
     const chars = [...line.text];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.textContent = line.text;
-    } else {
+    {
       el.classList.add("typing");
       scene.classList.add("typing-now");
       fillPage(0);
