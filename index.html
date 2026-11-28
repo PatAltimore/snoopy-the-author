@@ -196,7 +196,7 @@
 
   <script type="module">
     import { pickLine, stripDate, stripLink, completePeanuts } from "./pick.js?v=2";
-    const lines = await (await fetch("./lines.json")).json();
+    const lines = await (await fetch("./lines.json", { cache: "no-cache" })).json();
     // ?id=N shows a specific line (handy for previewing); otherwise today's line.
     const wanted = Number(new URLSearchParams(location.search).get("id"));
     const line = lines.find(l => l.id === wanted) ?? pickLine(lines);

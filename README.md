@@ -28,6 +28,7 @@ npx serve .                                      # preview the site
 Only free sources are used.
 
 - `strip_date` (`"YYYY-MM-DD"` or `null`): shown as "Peanuts · Nov 16, 1969". With the date you can find the strip in *The Complete Peanuts* (one volume per two years, often at public libraries).
+- `date_source` (optional): where the date came from, so it can be rechecked. Only add a date when a source ties that line to that day.
 - `museum_url` (optional): a record in the [Schulz Museum digital collection](https://schulzmuseum.pastperfectonline.com/). Search it by keyword; each record shows the publication date and the original art. When set, the page and the notification link to it. The museum holds about 8,000 of the ~17,900 strips, so many lines will not have one.
 
 GoComics links are not used because its archive beyond the last couple of weeks is paid.
