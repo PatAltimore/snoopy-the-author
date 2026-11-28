@@ -32,4 +32,4 @@ Only free sources are used.
 
 GoComics links are not used because its archive beyond the last couple of weeks is paid.
 
-Peanuts is (c) Peanuts Worldwide; this project links to strips and does not reproduce them.
+Unofficial fan project, not affiliated with, endorsed by, or associated with Peanuts Worldwide LLC or the Schulz family. Peanuts and all related characters are (c) and (TM) Peanuts Worldwide LLC. This project quotes short lines, links to strips, and does not reproduce strip art; its illustration is original.
