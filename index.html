@@ -16,8 +16,6 @@
       --red: #f50f0f;        /* doghouse red */
       --sky-top: #7fb2e6;
       --tw-blue: #2f6fd6;
-      --pad: #f4a9b8;
-      --tag: #f2c230;
       --grass: #9cc84e;
       --grass-low: #cfe07e;
       --sky: #e6f0f8;
@@ -27,7 +25,7 @@
       /* It was a dark and stormy night. */
       :root {
         --paper: #151a24; --panel: #1e2533; --ink: #f1ede2; --muted: #a9a394;
-        --red: #c8443d; --sky-top: #141b2e; --tw-blue: #3f74c4; --pad: #d98c9b; --tag: #d9ad2b; --grass: #3d6b34; --grass-low: #4f7a3c; --sky: #2a3550; --sheet: #f4f1e8;
+        --red: #c8443d; --sky-top: #141b2e; --tw-blue: #3f74c4; --grass: #3d6b34; --grass-low: #4f7a3c; --sky: #2a3550; --sheet: #f4f1e8;
       }
     }
     * { box-sizing: border-box; }
@@ -85,11 +83,6 @@
     .typing-now .sfx { animation: tap 0.9s ease-out infinite; }
     .typing-now .sfx.b { animation-delay: .3s; }
     .typing-now .sfx.c { animation-delay: .6s; }
-    /* Paws tap the keys while typing. */
-    .paw { transform-box: fill-box; transform-origin: right top; }
-    .typing-now .paw { animation: keystroke .16s ease-in-out infinite alternate; }
-    .typing-now .paw.b { animation-delay: .08s; }
-    @keyframes keystroke { to { transform: translate(-0.5px, 2px); } }
     @keyframes tap {
       0%   { opacity: 0; transform: translateY(6px) scale(.8); }
       20%  { opacity: 1; transform: translateY(-5px) scale(1.12); }
@@ -182,34 +175,11 @@
             <path class="ink" fill="var(--sheet)" stroke-width="1" d="M174.8 44.0a3.2 1.7 0 1 0 6.4 0a3.2 1.7 0 1 0 -6.4 0M182.8 45.8a3.2 1.7 0 1 0 6.4 0a3.2 1.7 0 1 0 -6.4 0M190.8 47.6a3.2 1.7 0 1 0 6.4 0a3.2 1.7 0 1 0 -6.4 0M198.8 49.4a3.2 1.7 0 1 0 6.4 0a3.2 1.7 0 1 0 -6.4 0"/>
             <path class="ink" fill="var(--sheet)" stroke-width="1" d="M209 56c3 0 6 0 9 .3v1.8c-3-.2-6-.3-9-.3z"/>
             </g>
-            <!-- the typist, cropped at the top of the panel: round body, big upturned hind foot, front paws turned down on the keys -->
-            <g class="paw b">
-              <path fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" d="M214 -30Q203 -2 185 -1"/>
-              <path fill="none" stroke="var(--sheet)" stroke-width="5.6" stroke-linecap="round" d="M214 -30Q203 -2 185 -1"/>
-              <path class="ink" fill="var(--sheet)" stroke-width="2" d="M176.0 2.0a5 6.5 0 1 0 10 0a5 6.5 0 1 0-10 0" transform="rotate(160 181 2)"/>
-              <path class="ink" fill="none" stroke-width="1.2" d="M178.0 -3.0l.6 2.2M181.0 -4.2v2.4M184.0 -3.0l-.6 2.2" transform="rotate(160 181 2)"/>
-            </g>
-            <path class="ink" fill="var(--sheet)" stroke-width="2.4" d="M217 -40C212 -22 210 -6 216 8 220 18 232 21 248 21H266C281 20 289 11 287 -1 285 -11 275 -17 267 -23 263 -29 261 -34 260 -40"/>
-            <path class="ink" fill="none" stroke-width="1.8" d="M250 20c-9-8-5-23 11-24"/>
-            <path class="ink" fill="var(--tw-blue)" stroke-width="1.8" d="M215.5 -33c15 3 30 3 45.5 0l.3 5.5c-15 3-31 3-46 0z"/>
-            <path class="ink" fill="var(--tag)" stroke-width="1.3" d="M235 -24.5a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0"/>
-            <path class="ink" fill="none" stroke-width="2" d="M286 -4c5-1 8-5 8-9-3 0-6 2-8 5"/>
-            <path class="ink" fill="none" stroke-width="1.3" d="M298 -19c2 2 3 5 2 8M302 -16c1 2 1 4 0 6"/>
-            <!-- oversized hind foot, sole forward, toes up -->
-            <path class="ink" fill="var(--sheet)" stroke-width="2.2" d="M221 6a12 16 0 1 0 24 0a12 16 0 1 0-24 0"/>
-            <path class="ink" fill="var(--pad)" stroke-width="1.3" d="M225.5 12.5c1.5-4 4.5-6.5 7.5-6.5s6 2.5 7.5 6.5c.6 2.5-2.5 3.5-7.5 3.5s-8.1-1-7.5-3.5z"/>
-            <path class="ink" fill="var(--pad)" stroke-width="1.2" d="M224 0a2.3 2.8 0 1 0 4.6 0a2.3 2.8 0 1 0-4.6 0M229 -4a2.3 2.8 0 1 0 4.6 0a2.3 2.8 0 1 0-4.6 0M234 -4a2.3 2.8 0 1 0 4.6 0a2.3 2.8 0 1 0-4.6 0M238.5 0a2.3 2.8 0 1 0 4.6 0a2.3 2.8 0 1 0-4.6 0"/>
-            <g class="paw a">
-              <path fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" d="M225 -24Q214 4 196 3"/>
-              <path fill="none" stroke="var(--sheet)" stroke-width="5.6" stroke-linecap="round" d="M225 -24Q214 4 196 3"/>
-              <path class="ink" fill="var(--sheet)" stroke-width="2" d="M187.0 5.0a5 6.5 0 1 0 10 0a5 6.5 0 1 0-10 0" transform="rotate(165 192 5)"/>
-              <path class="ink" fill="none" stroke-width="1.2" d="M189.0 0.0l.6 2.2M192.0 -1.2v2.4M195.0 0.0l-.6 2.2" transform="rotate(165 192 5)"/>
-            </g>
           </g>
-          <!-- sound effects around the typist -->
-          <g transform="rotate(-8 290 -10)"><text class="sfx a" x="282" y="-6" font-size="16">tap</text></g>
-          <g transform="rotate(7 306 -26)"><text class="sfx b" x="296" y="-22" font-size="16">tap</text></g>
-          <g transform="rotate(-4 314 2)"><text class="sfx c" x="306" y="6" font-size="13">tap</text></g>
+          <!-- sound effects from the empty spot in front of the keys -->
+          <g transform="rotate(-8 236 0)"><text class="sfx a" x="226" y="4" font-size="16">tap</text></g>
+          <g transform="rotate(7 266 -16)"><text class="sfx b" x="256" y="-12" font-size="16">tap</text></g>
+          <g transform="rotate(-4 290 2)"><text class="sfx c" x="282" y="6" font-size="13">tap</text></g>
           </g>
         </svg>
         <p class="caption" id="kind">Snoopy is writing…</p>
