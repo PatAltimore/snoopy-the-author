@@ -4,38 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snoopy the Author</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#fffdf5; --fg:#1d1d1f; --muted:#6b6b6b; --accent:#c8102e; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#16161a; --fg:#f2f2f2; --muted:#9a9a9a; --accent:#ff6b81; } }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
-           font:18px/1.5 Georgia, "Times New Roman", serif; }
-    main { max-width:34rem; padding:1.5rem 16px; }
-    h1 { font-size:.8rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); font-weight:normal; }
-    blockquote { margin:1rem 0; font-size:1.6rem; line-height:1.35; }
-    .meta { color:var(--muted); font-size:.9rem; }
-    a { color:var(--accent); }
+    :root {
+      --paper: #fbf6e9;      /* newsprint */
+      --panel: #fffdf6;
+      --ink: #1b1b1b;
+      --muted: #5c574c;
+      --red: #d0312d;        /* doghouse red */
+      --roof: #8b2b22;
+      --grass: #6aa84f;
+      --sky: #dcecf7;
+      --sheet: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      /* It was a dark and stormy night. */
+      :root {
+        --paper: #151a24; --panel: #1e2533; --ink: #f1ede2; --muted: #a9a394;
+        --red: #c8443d; --roof: #7a2a22; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink);
+      font: 20px/1.4 "Patrick Hand", "Comic Sans MS", cursive;
+      display: flex; justify-content: center; align-items: flex-start;
+      background-image: radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
+      background-size: 6px 6px; /* faint halftone dots */
+    }
+    main { width: 100%; max-width: 40rem; padding: 24px 16px 40px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: .04em; text-transform: uppercase; transform: rotate(-1.5deg); }
+    #date { color: var(--muted); font-size: 1rem; white-space: nowrap; }
+
+    /* A comic strip: two panels with thick, slightly uneven ink borders. */
+    .strip { display: grid; gap: 14px; }
+    .panel {
+      background: var(--panel); border: 3px solid var(--ink);
+      border-radius: 3px 6px 4px 5px / 5px 3px 6px 4px;
+      box-shadow: 3px 3px 0 var(--ink);
+      overflow: hidden;
+    }
+    .scene { background: var(--sky); }
+    .scene svg { display: block; width: 100%; height: auto; }
+    .scene svg .ink { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .caption {
+      margin: 0; padding: 6px 12px; border-top: 3px solid var(--ink);
+      background: var(--panel); font-size: 1rem; text-transform: uppercase; letter-spacing: .05em;
+    }
+
+    .manuscript { padding: 22px 20px 18px; }
+    .sheet {
+      background: var(--sheet); color: #1b1b1b; padding: 20px 22px;
+      border: 2px solid #1b1b1b; transform: rotate(.6deg);
+      font: 1.15rem/1.6 "Special Elite", "Courier New", monospace;
+      min-height: 7.5rem;
+      background-image: repeating-linear-gradient(transparent 0 1.82rem, #e7e2d4 1.82rem 1.88rem);
+    }
+    #line { margin: 0; white-space: pre-wrap; }
+    #line.typing::after { content: "▌"; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .meta { margin: 14px 2px 0; color: var(--muted); font-size: 1.05rem; }
+    #strip {
+      display: inline-block; margin-top: 10px; padding: 4px 14px;
+      color: var(--ink); text-decoration: none; background: var(--panel);
+      border: 2.5px solid var(--ink); border-radius: 18px 14px 20px 12px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    #strip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    #strip[hidden] { display: none; }
+    footer { margin-top: 20px; font-size: .85rem; color: var(--muted); text-align: center; }
+
+    /* Typewriter bounce and flying "clack"s while typing. */
+    .tw { transform-box: fill-box; transform-origin: center bottom; }
+    .typing-now .tw { animation: clack .18s ease-in-out infinite alternate; }
+    @keyframes clack { to { transform: translateY(-2px) rotate(-1deg); } }
+    .sfx { opacity: 0; font-family: "Patrick Hand", cursive; }
+    .typing-now .sfx { animation: pop 1.2s ease-out infinite; }
+    .typing-now .sfx.b { animation-delay: .6s; }
+    @keyframes pop { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-now .tw, .typing-now .sfx, #line.typing::after { animation: none; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>🐾 Snoopy the Author · <span id="date"></span></h1>
-    <blockquote id="line">Snoopy is writing…</blockquote>
-    <p class="meta"><span id="cite"></span> · <span id="kind"></span></p>
-    <p><a id="strip" target="_blank" rel="noopener" hidden>See the original at the Schulz Museum →</a></p>
+    <header>
+      <h1>Snoopy the Author</h1>
+      <span id="date"></span>
+    </header>
+
+    <div class="strip">
+      <figure class="panel scene" style="margin:0" aria-label="A red doghouse with a typewriter balanced on its roof">
+        <svg viewBox="0 0 400 230" role="img" aria-hidden="true">
+          <!-- clouds -->
+          <path class="ink" fill="var(--panel)" d="M34 52c-12 0-16-16-3-19 2-11 18-12 22-3 9-6 22 1 18 12 10 2 8 14-2 14H36z"/>
+          <path class="ink" fill="var(--panel)" d="M300 40c-10 0-13-13-2-16 2-9 15-10 18-2 8-5 19 1 15 10 8 2 7 12-2 12h-29z"/>
+          <!-- ground -->
+          <path class="ink" fill="var(--grass)" d="M-5 205c60-6 130-4 200-2s140 4 210-1v35H-5z"/>
+          <!-- doghouse body -->
+          <path class="ink" fill="var(--red)" d="M120 112l2 92 156 1-1-93z"/>
+          <!-- door -->
+          <path class="ink" fill="#1b1b1b" d="M176 205v-44c0-14 9-23 24-23s24 9 24 23v44z"/>
+          <!-- roof -->
+          <path class="ink" fill="var(--roof)" d="M104 120 200 54l97 66-10 4-87-58-87 58z"/>
+          <path class="ink" fill="none" d="M122 112l78-51 79 52"/>
+          <!-- typewriter balanced on the peak -->
+          <g class="tw">
+            <path class="ink" fill="var(--sheet)" d="M183 20h34l-1 22h-32z"/>
+            <path class="ink" fill="none" d="M188 27h22M188 33h18" stroke-width="1.5"/>
+            <path class="ink" fill="#4a4a4a" d="M174 41h52l6 16h-64z"/>
+            <path class="ink" fill="#2f2f2f" d="M170 39h60v5h-60z"/>
+            <path fill="var(--sheet)" d="M180 50h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4zm8 0h4v3h-4z"/>
+          </g>
+          <!-- sound effects -->
+          <text class="sfx a" x="244" y="34" font-size="18" fill="var(--ink)">tap</text>
+          <text class="sfx b" x="128" y="30" font-size="18" fill="var(--ink)">tap</text>
+          <!-- a loose page drifting away -->
+          <path class="ink" fill="var(--sheet)" d="M318 150l22-6 6 26-22 6z" stroke-width="2"/>
+          <path class="ink" fill="none" d="M324 156l12-3M326 162l12-3" stroke-width="1.2"/>
+        </svg>
+        <p class="caption" id="kind">Snoopy is writing…</p>
+      </figure>
+
+      <section class="panel manuscript" aria-live="polite">
+        <div class="sheet"><p id="line"></p></div>
+        <p class="meta" id="cite"></p>
+        <a id="strip" target="_blank" rel="noopener" hidden>See the original at the Schulz Museum →</a>
+      </section>
+    </div>
+
+    <footer>Peanuts © Peanuts Worldwide LLC. A fan page; illustration is original.</footer>
   </main>
+
   <script type="module">
     import { pickLine, citation, stripLink } from "./pick.js";
     const lines = await (await fetch("./lines.json")).json();
     const line = pickLine(lines);
-    document.getElementById("line").textContent = line.text;
-    document.getElementById("cite").textContent = citation(line);
-    document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel" : "Miscellaneous";
+
     document.getElementById("date").textContent = new Date().toISOString().slice(0, 10);
+    document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel…" : "The world-famous author muses…";
+    document.getElementById("cite").textContent = citation(line);
     const link = stripLink(line);
     if (link) {
       const a = document.getElementById("strip");
       a.href = link;
       a.hidden = false;
+    }
+
+    // Type the line out like a typewriter (instantly if reduced motion is preferred).
+    const el = document.getElementById("line");
+    const scene = document.querySelector(".scene");
+    const chars = [...line.text];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = line.text;
+    } else {
+      el.classList.add("typing");
+      scene.classList.add("typing-now");
+      let i = 0;
+      const tick = () => {
+        el.textContent = chars.slice(0, ++i).join("");
+        if (i < chars.length) setTimeout(tick, /[.,!?]/.test(chars[i - 1]) ? 220 : 45 + Math.random() * 45);
+        else { el.classList.remove("typing"); scene.classList.remove("typing-now"); }
+      };
+      tick();
     }
   </script>
 </body>
