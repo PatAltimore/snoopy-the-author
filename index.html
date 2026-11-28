@@ -67,14 +67,16 @@
     }
     #line { margin: 0; white-space: pre-wrap; }
     .meta { margin: 14px 2px 0; color: var(--muted); font-size: 1.05rem; }
-    #strip {
-      display: inline-block; margin-top: 10px; padding: 4px 14px;
+    .links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px; }
+    .btn {
+      display: inline-block; padding: 4px 14px;
       color: var(--ink); text-decoration: none; background: var(--panel);
       border: 2.5px solid var(--ink); border-radius: 18px 14px 20px 12px;
       box-shadow: 2px 2px 0 var(--ink);
     }
-    #strip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-    #strip[hidden] { display: none; }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    [hidden] { display: none !important; }
+    .meta cite { font-style: italic; }
     footer { margin-top: 20px; font-size: .85rem; color: var(--muted); text-align: center; }
 
     .sign-text { font-family: "Patrick Hand", cursive; fill: #1b1b1b; letter-spacing: .04em; }
@@ -92,7 +94,12 @@
       <section class="panel manuscript" aria-live="polite">
         <div class="sheet"><p id="line"></p></div>
         <p class="meta" id="cite"></p>
-        <a id="strip" target="_blank" rel="noopener" hidden>See the original at the Schulz Museum →</a>
+        <p class="meta" id="book" hidden>Find this strip in <cite id="book-title"></cite>, free from a library:</p>
+        <div class="links">
+          <a class="btn" id="strip" target="_blank" rel="noopener" hidden>See the original at the Schulz Museum →</a>
+          <a class="btn" id="hoopla" target="_blank" rel="noopener" hidden>Read the e-book on Hoopla →</a>
+          <a class="btn" id="library" target="_blank" rel="noopener" hidden>Find it at a library →</a>
+        </div>
       </section>
 
       <figure class="panel scene" style="margin:0" aria-label="A red doghouse with a typewriter on the roof and a sign hanging on its side that reads: Gone to publisher">
@@ -188,9 +195,11 @@
   </main>
 
   <script type="module">
-    import { pickLine, stripDate, stripLink } from "./pick.js";
+    import { pickLine, stripDate, stripLink, completePeanuts } from "./pick.js?v=2";
     const lines = await (await fetch("./lines.json")).json();
-    const line = pickLine(lines);
+    // ?id=N shows a specific line (handy for previewing); otherwise today's line.
+    const wanted = Number(new URLSearchParams(location.search).get("id"));
+    const line = lines.find(l => l.id === wanted) ?? pickLine(lines);
 
     // Header shows when the strip ran, not today's date.
     const date = stripDate(line);
@@ -199,11 +208,16 @@
     if (date) dateEl.title = "Date this strip was published";
     document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel…" : "The world-famous author muses…";
     document.getElementById("cite").textContent = "Peanuts by Charles M. Schulz";
+    const show = (id, href) => { const a = document.getElementById(id); a.href = href; a.hidden = false; };
     const link = stripLink(line);
-    if (link) {
-      const a = document.getElementById("strip");
-      a.href = link;
-      a.hidden = false;
+    if (link) show("strip", link);
+    // Point to the Complete Peanuts volume that holds this strip, via free library routes.
+    const book = completePeanuts(line);
+    if (book) {
+      document.getElementById("book-title").textContent = book.title;
+      document.getElementById("book").hidden = false;
+      if (book.hoopla) show("hoopla", book.hoopla);
+      show("library", book.library);
     }
 
     document.getElementById("line").textContent = line.text;

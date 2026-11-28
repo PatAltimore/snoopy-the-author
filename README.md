@@ -32,4 +32,8 @@ Only free sources are used.
 
 GoComics links are not used because its archive beyond the last couple of weeks is paid.
 
+When a line has a `strip_date`, the page also names the *Complete Peanuts* volume that contains it (Vol. 1 = 1950–1952, then two years per volume up to Vol. 25 = 1999–2000) and links to free library routes: Hoopla's e-books (Vols. 1–8, 1950–1966) and a WorldCat search to find the volume at a nearby library.
+
+Add `?id=N` to the site URL to preview a specific line, e.g. `?id=31`.
+
 Unofficial fan project, not affiliated with, endorsed by, or associated with Peanuts Worldwide LLC or the Schulz family. Peanuts and all related characters are (c) and (TM) Peanuts Worldwide LLC. This project quotes short lines, links to strips, and does not reproduce strip art; its illustration is original.
