@@ -14,6 +14,7 @@
       --ink: #1b1b1b;
       --muted: #5c574c;
       --red: #d0312d;        /* doghouse red */
+      --red-dark: #a8231f;   /* side wall in shade */
       --roof: #8b2b22;
       --grass: #6aa84f;
       --sky: #dcecf7;
@@ -23,7 +24,7 @@
       /* It was a dark and stormy night. */
       :root {
         --paper: #151a24; --panel: #1e2533; --ink: #f1ede2; --muted: #a9a394;
-        --red: #c8443d; --roof: #7a2a22; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
+        --red: #c8443d; --red-dark: #9a2f2a; --roof: #7a2a22; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
       }
     }
     * { box-sizing: border-box; }
@@ -96,30 +97,28 @@
           <path class="ink" fill="var(--panel)" d="M34 52c-12 0-16-16-3-19 2-11 18-12 22-3 9-6 22 1 18 12 10 2 8 14-2 14H36z"/>
           <path class="ink" fill="var(--panel)" d="M300 40c-10 0-13-13-2-16 2-9 15-10 18-2 8-5 19 1 15 10 8 2 7 12-2 12h-29z"/>
           <!-- ground -->
-          <path class="ink" fill="var(--grass)" d="M-5 205c60-6 130-4 200-2s140 4 210-1v35H-5z"/>
+          <path class="ink" fill="var(--grass)" d="M-5 180c60-5 130-3 200-1s140 3 210-1v60H-5z"/>
           <defs>
-            <!-- scalloped shingles, one pattern per roof slope so rows follow the pitch -->
-            <pattern id="shL" width="11" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-39)">
-              <rect width="11" height="9" fill="var(--red)"/>
-              <path d="M0 4.5a5.5 4.5 0 0 0 11 0M-5.5 9a5.5 4.5 0 0 0 11 0M5.5 9a5.5 4.5 0 0 0 11 0" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
-            </pattern>
-            <pattern id="shR" width="11" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(39)">
-              <rect width="11" height="9" fill="var(--red)"/>
-              <path d="M0 4.5a5.5 4.5 0 0 0 11 0M-5.5 9a5.5 4.5 0 0 0 11 0M5.5 9a5.5 4.5 0 0 0 11 0" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- scalloped shingles; rows run parallel to the ridge -->
+            <pattern id="sh" width="12" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-6.3)">
+              <rect width="12" height="10" fill="var(--red)"/>
+              <path d="M0 5a6 5 0 0 0 12 0M-6 10a6 5 0 0 0 12 0M6 10a6 5 0 0 0 12 0" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
             </pattern>
           </defs>
-          <!-- doghouse body with gable -->
-          <path class="ink" fill="var(--red)" d="M121 204 120 126 200 70l80 56-1 79z"/>
-          <!-- door -->
-          <path class="ink" fill="#1b1b1b" d="M176 205v-44c0-14 9-23 24-23s24 9 24 23v44z"/>
-          <!-- shingled roof: two slopes -->
-          <path fill="url(#shL)" d="M84 132 200 30v40l-92 72z"/>
-          <path fill="url(#shR)" d="M200 30l116 102-24 10-92-72z"/>
-          <path class="ink" fill="none" d="M84 132 200 30l116 102-24 10-92-72-92 72z"/>
-          <path class="ink" fill="none" d="M200 30v40"/>
           <!-- a loose page drifting away -->
-          <path class="ink" fill="var(--sheet)" d="M318 150l22-6 6 26-22 6z" stroke-width="2"/>
-          <path class="ink" fill="none" d="M324 156l12-3M326 162l12-3" stroke-width="1.2"/>
+          <path class="ink" fill="var(--sheet)" d="M318 96l22-6 6 26-22 6z" stroke-width="2"/>
+          <path class="ink" fill="none" d="M324 102l12-3M326 108l12-3" stroke-width="1.2"/>
+          <!-- doghouse, three-quarter view: gable end with the door, long side receding -->
+          <path class="ink" fill="var(--red-dark)" d="M176 146 266 136v59l-90 10z"/>
+          <path class="ink" fill="var(--red)" d="M100 205v-59l38-56 38 56v59z"/>
+          <path class="ink" fill="#1b1b1b" d="M121 205v-27a17 17 0 0 1 34 0v27z"/>
+          <!-- steep shingled roof with deep overhang -->
+          <path fill="url(#sh)" d="M138 78 228 68l50 74-90 10z"/>
+          <path class="ink" fill="none" d="M138 78 228 68l50 74-90 10z"/>
+          <!-- roof edge on the gable end -->
+          <path class="ink" fill="var(--red)" d="M88 152 138 78l50 74-8 5-42-62-42 62z"/>
+          <!-- ridge cap -->
+          <path class="ink" fill="none" d="M138 78 228 68" stroke-width="5"/>
         </svg>
         <p class="caption" id="kind">Snoopy is writing…</p>
       </figure>
