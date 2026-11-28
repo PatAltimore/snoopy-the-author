@@ -20,19 +20,23 @@
   <main>
     <h1>🐾 Snoopy the Author · <span id="date"></span></h1>
     <blockquote id="line">Snoopy is writing…</blockquote>
-    <p class="meta" id="kind"></p>
-    <p><a id="strip" href="https://www.gocomics.com/peanuts" target="_blank" rel="noopener">Browse Peanuts on GoComics →</a></p>
+    <p class="meta"><span id="cite"></span> · <span id="kind"></span></p>
+    <p><a id="strip" target="_blank" rel="noopener" hidden>See the original at the Schulz Museum →</a></p>
   </main>
   <script type="module">
-    import { pickLine, stripUrl } from "./pick.js";
+    import { pickLine, citation, stripLink } from "./pick.js";
     const lines = await (await fetch("./lines.json")).json();
     const line = pickLine(lines);
     document.getElementById("line").textContent = line.text;
+    document.getElementById("cite").textContent = citation(line);
     document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel" : "Miscellaneous";
     document.getElementById("date").textContent = new Date().toISOString().slice(0, 10);
-    const a = document.getElementById("strip");
-    a.href = stripUrl(line);
-    if (line.strip_date) a.textContent = "See the strip on GoComics →";
+    const link = stripLink(line);
+    if (link) {
+      const a = document.getElementById("strip");
+      a.href = link;
+      a.hidden = false;
+    }
   </script>
 </body>
 </html>

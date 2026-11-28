@@ -1,7 +1,7 @@
 // Sends today's line to an ntfy topic. Run by .github/workflows/daily.yml.
 // Env: NTFY_TOPIC and SITE_URL (required unless DRY_RUN=true).
 import { readFile } from "node:fs/promises";
-import { pickLine, stripUrl } from "../pick.js";
+import { pickLine, citation, stripLink } from "../pick.js";
 
 const topic = process.env.NTFY_TOPIC;
 const site = process.env.SITE_URL;
@@ -17,10 +17,11 @@ const line = pickLine(lines);
 const payload = {
   topic,
   title: "🐾 Snoopy the Author",
-  message: line.text,
+  message: line.strip_date ? `${line.text}\n— ${citation(line)}` : line.text,
   click: site,
-  actions: [{ action: "view", label: "See the strip", url: stripUrl(line) }],
 };
+const link = stripLink(line);
+if (link) payload.actions = [{ action: "view", label: "See the original", url: link }];
 
 console.log(JSON.stringify({ ...payload, topic: topic ? "(set)" : "(unset)" }, null, 2));
 if (dry) process.exit(0);

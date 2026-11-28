@@ -2,8 +2,8 @@
 
 A line from Snoopy's novel (or a miscellaneous Snoopy comment) every day.
 
-- **Site** (GitHub Pages): `index.html` shows today's line with a link to the strip.
-- **Notification**: a scheduled GitHub Action sends the line to [ntfy.sh](https://ntfy.sh). Tapping the notification opens the site; the "See the strip" button opens GoComics.
+- **Site** (GitHub Pages): `index.html` shows today's line, the strip's date, and a free link to the original when one exists.
+- **Notification**: a scheduled GitHub Action sends the line to [ntfy.sh](https://ntfy.sh). Tapping the notification opens the site; when a museum record exists, a "See the original" button opens it.
 - No backend. Both the page and the Action call `pick.js`, which chooses the line from the UTC date, so they always agree.
 
 ## Setup
@@ -25,6 +25,11 @@ npx serve .                                      # preview the site
 
 ## Adding strip links
 
-Each entry in `lines.json` has `"strip_date": null`. Set it to `"YYYY-MM-DD"` for the strip the line came from and both the page and the notification button link to `gocomics.com/peanuts/YYYY/MM/DD`. Entries left `null` link to the Peanuts landing page.
+Only free sources are used.
+
+- `strip_date` (`"YYYY-MM-DD"` or `null`): shown as "Peanuts · Nov 16, 1969". With the date you can find the strip in *The Complete Peanuts* (one volume per two years, often at public libraries).
+- `museum_url` (optional): a record in the [Schulz Museum digital collection](https://schulzmuseum.pastperfectonline.com/). Search it by keyword; each record shows the publication date and the original art. When set, the page and the notification link to it. The museum holds about 8,000 of the ~17,900 strips, so many lines will not have one.
+
+GoComics links are not used because its archive beyond the last couple of weeks is paid.
 
 Peanuts is (c) Peanuts Worldwide; this project links to strips and does not reproduce them.
