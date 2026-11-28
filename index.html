@@ -66,6 +66,11 @@
       min-height: 7.5rem;
     }
     #line { margin: 0; white-space: pre-wrap; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .sound-btn {
+      margin: 10px 0 0; padding: 2px 12px; font: inherit; font-size: .95rem; cursor: pointer;
+      color: var(--ink); background: var(--panel); border: 2px solid var(--ink); border-radius: 14px 10px 16px 9px;
+    }
     .meta { margin: 14px 2px 0; color: var(--muted); font-size: 1.05rem; }
     .links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px; }
     .btn {
@@ -77,6 +82,19 @@
     .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
     [hidden] { display: none !important; }
     .meta cite { font-style: italic; }
+    button.btn { font: inherit; cursor: pointer; }
+
+    /* "Get it on your phone" setup panel */
+    .phone { margin-top: 14px; padding: 18px 20px; }
+    .phone h2 { margin: 0 0 4px; font-size: 1.4rem; font-weight: normal; transform: rotate(-.6deg); }
+    .phone ol { margin: 12px 0 0; padding-left: 1.3em; }
+    .phone li { margin-bottom: 14px; }
+    .phone li .meta { margin-top: 6px; }
+    .phone code { font-family: "Special Elite", monospace; background: var(--paper); padding: 0 4px; border: 1px solid var(--ink); word-break: break-all; }
+    .qr-wrap { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+    #qr { background: #fff; padding: 6px; border: 2.5px solid var(--ink); line-height: 0; flex: none; }
+    #qr svg { width: 120px; height: 120px; }
+    @media (max-width: 600px), (pointer: coarse) { .qr-wrap { display: none; } }
     footer { margin-top: 20px; font-size: .85rem; color: var(--muted); text-align: center; }
 
     .sign-text { font-family: "Patrick Hand", cursive; fill: #1b1b1b; letter-spacing: .04em; }
@@ -92,7 +110,8 @@
 
     <div class="strip">
       <section class="panel manuscript" aria-live="polite">
-        <div class="sheet"><p id="line"></p></div>
+        <div class="sheet"><p id="line" aria-hidden="true"></p><span class="sr-only" id="line-sr"></span></div>
+        <button class="sound-btn" id="sound" type="button" hidden>🔊 Turn on typing sound</button>
         <p class="meta" id="cite"></p>
         <div id="ia" hidden>
           <p class="meta">See it in <cite id="ia-title"></cite> (1971), free to read at the Internet Archive:</p>
@@ -193,12 +212,82 @@
       </figure>
     </div>
 
+    <section class="panel phone" id="phone" hidden>
+      <h2>Get the daily line on your phone</h2>
+      <p class="meta">Free, no account needed. A notification arrives each morning around 8 AM Pacific; tap it to open this page.</p>
+      <ol>
+        <li>
+          <strong>Install the free ntfy app</strong>
+          <div class="links">
+            <a class="btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone: App Store →</a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android: Google Play →</a>
+          </div>
+        </li>
+        <li>
+          <strong>Subscribe to Snoopy the Author</strong>
+          <div class="links">
+            <a class="btn" id="ntfy-sub" hidden>Subscribe in ntfy →</a>
+            <button class="btn" id="copy-topic" type="button">Copy topic name</button>
+          </div>
+          <p class="meta" id="sub-help">In ntfy, tap <strong>+</strong>, paste the topic <code id="topic"></code>, and tap <strong>Subscribe</strong>.</p>
+        </li>
+      </ol>
+      <div class="qr-wrap">
+        <div id="qr" aria-hidden="true"></div>
+        <p class="meta">On a computer? Scan this with your phone's camera to open this page there, then follow the steps.</p>
+      </div>
+    </section>
+
     <footer>
       This is an unofficial fan site. It is not affiliated with, endorsed by, or associated with Peanuts Worldwide LLC,
       Charles M. Schulz Creative Associates, or the Schulz family. Peanuts and all related characters are © and ™ Peanuts Worldwide LLC.
       Quotes are short excerpts for non-commercial commentary; the illustration is original.
     </footer>
   </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script>
+    // Phone setup. The topic is public on purpose so anyone can subscribe.
+    (() => {
+      const TOPIC = ""; // set to the ntfy topic to show this section (makes the topic public)
+      if (!TOPIC) return;
+      document.getElementById("phone").hidden = false;
+      const ua = navigator.userAgent;
+      const android = /Android/i.test(ua);
+      const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      document.getElementById("topic").textContent = TOPIC;
+
+      // Android: ntfy:// links open the app and subscribe in one tap (iOS has no equivalent).
+      const sub = document.getElementById("ntfy-sub");
+      if (android) {
+        sub.href = `ntfy://ntfy.sh/${TOPIC}?display=${encodeURIComponent("Snoopy the Author")}`;
+        sub.hidden = false;
+        document.getElementById("sub-help").innerHTML =
+          "If the button doesn't open ntfy, install it first, or copy the topic and add it with <strong>+</strong>.";
+      } else if (!ios) {
+        // Desktop: the ntfy web app can subscribe in the browser too.
+        sub.href = `https://ntfy.sh/${TOPIC}`;
+        sub.textContent = "Open in the ntfy web app →";
+        sub.target = "_blank"; sub.rel = "noopener";
+        sub.hidden = false;
+      }
+
+      const copy = document.getElementById("copy-topic");
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(TOPIC); copy.textContent = "Copied!"; }
+        catch { copy.textContent = TOPIC; }
+        setTimeout(() => { copy.textContent = "Copy topic name"; }, 2500);
+      });
+
+      // QR code of this page's setup section, for visitors on a computer.
+      try {
+        const qr = qrcode(0, "M");
+        qr.addData(location.origin + location.pathname + "#phone");
+        qr.make();
+        document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      } catch { document.querySelector(".qr-wrap").hidden = true; }
+    })();
+  </script>
 
   <script type="module">
     import { pickLine, stripDate, stripLink, completePeanuts, bookLink, BOOK } from "./pick.js?v=4";
@@ -241,7 +330,80 @@
       show("library", book.library);
     }
 
-    document.getElementById("line").textContent = line.text;
+    // Type the line onto the sheet at about 30 words per minute (5 letters a word -> ~400 ms a key),
+    // with synthesized typewriter sounds. Browsers only allow sound after the visitor clicks or taps,
+    // so sound starts on the first interaction or via the sound button.
+    document.getElementById("line-sr").textContent = line.text;
+    const el = document.getElementById("line");
+    const soundBtn = document.getElementById("sound");
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ctx = null, muted = false;
+    const audioOn = () => ctx && ctx.state === "running" && !muted;
+
+    function key(soft) {
+      if (!audioOn()) return;
+      const t = ctx.currentTime, len = 0.035;
+      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+      bp.frequency.value = soft ? 1100 : 2200 + Math.random() * 1400; bp.Q.value = 1.2;
+      const g = ctx.createGain(); g.gain.value = soft ? 0.35 : 0.6;
+      src.connect(bp).connect(g).connect(ctx.destination); src.start(t);
+      // the "thunk" of the type bar hitting the platen
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.frequency.setValueAtTime(soft ? 90 : 140, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.05);
+      og.gain.setValueAtTime(soft ? 0.12 : 0.2, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      o.connect(og).connect(ctx.destination); o.start(t); o.stop(t + 0.07);
+    }
+    function ding() {
+      if (!audioOn()) return;
+      const t = ctx.currentTime;
+      for (const [f, v] of [[2093, 0.18], [3136, 0.07]]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+      }
+    }
+    function showSoundBtn() {
+      soundBtn.hidden = !AC;
+      soundBtn.textContent = audioOn() ? "🔇 Mute typing" : "🔊 Turn on typing sound";
+    }
+    async function enableSound() {
+      if (!AC) return;
+      ctx ??= new AC();
+      try { await ctx.resume(); } catch {}
+      showSoundBtn();
+    }
+    soundBtn.addEventListener("click", async e => {
+      e.stopPropagation();
+      if (audioOn()) { muted = true; showSoundBtn(); return; }
+      muted = false; await enableSound();
+    });
+    // Any first tap or key press on the page turns sound on (unless muted).
+    const firstTouch = () => { if (!muted) enableSound(); };
+    addEventListener("pointerdown", firstTouch, { once: true });
+    addEventListener("keydown", firstTouch, { once: true });
+    if (AC) { try { ctx = new AC(); } catch {} }   // starts "running" if the browser already allows sound
+    showSoundBtn();
+
+    const chars = [...line.text];
+    let i = 0;
+    const tick = () => {
+      const c = chars[i++];
+      el.textContent += c;
+      key(c === " ");
+      if (i < chars.length) {
+        let delay = 330 + Math.random() * 140;            // ~400 ms average = 30 wpm
+        if (/[.!?]/.test(c)) delay += 350; else if (/[,;:]/.test(c)) delay += 180;
+        setTimeout(tick, delay);
+      } else {
+        setTimeout(ding, 250);                             // end of line: carriage bell
+      }
+    };
+    setTimeout(tick, 600);
   </script>
 </body>
 </html>
