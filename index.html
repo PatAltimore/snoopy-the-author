@@ -367,6 +367,30 @@
         o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.5);
       }
     }
+    // Short burst of filtered noise, used for the carriage ratchet and slide.
+    function noise(t, len, freq, q, vol, type = "bandpass") {
+      const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+      const g = ctx.createGain(); g.gain.value = vol;
+      src.connect(f).connect(g).connect(ctx.destination); src.start(t);
+    }
+    // Carriage return: the lever's ratchet clicks, the carriage sliding back, then a clunk at the stop.
+    const RETURN_MS = 420;
+    function carriageReturn() {
+      if (!audioOn()) return;
+      const t = ctx.currentTime;
+      for (let k = 0; k < 6; k++) noise(t + k * 0.03, 0.02, 3200 - k * 150, 4, 0.35);   // ratchet
+      noise(t + 0.08, 0.28, 900, 0.7, 0.25, "lowpass");                                  // slide
+      const o = ctx.createOscillator(), g = ctx.createGain();                             // clunk
+      o.frequency.setValueAtTime(110, t + 0.36); o.frequency.exponentialRampToValueAtTime(50, t + 0.44);
+      g.gain.setValueAtTime(0.0001, t); g.gain.setValueAtTime(0.35, t + 0.36);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.46);
+      o.connect(g).connect(ctx.destination); o.start(t + 0.36); o.stop(t + 0.48);
+      noise(t + 0.36, 0.04, 1800, 1, 0.5);
+    }
     function showSoundBtn() {
       soundBtn.hidden = !AC;
       soundBtn.textContent = audioOn() ? "🔇 Mute typing" : "🔊 Turn on typing sound";
@@ -390,20 +414,49 @@
     showSoundBtn();
 
     const chars = [...line.text];
-    let i = 0;
-    const tick = () => {
-      const c = chars[i++];
-      el.textContent += c;
-      key(c === " ");
-      if (i < chars.length) {
-        let delay = 70 + Math.random() * 35;              // ~88 ms a key; with pauses, ~120 wpm
-        if (/[.!?]/.test(c)) delay += 125; else if (/[,;:]/.test(c)) delay += 60;
-        setTimeout(tick, delay);
-      } else {
-        setTimeout(ding, 250);                             // end of line: carriage bell
+
+    // Where does the text wrap on the sheet? Lay the whole line out invisibly and
+    // note the index of the last character on each visual line.
+    function lineEnds() {
+      el.style.visibility = "hidden";
+      el.textContent = line.text;
+      const node = el.firstChild, range = document.createRange(), ends = [];
+      let top = null;
+      for (let k = 0, idx = 0; k < chars.length; idx += chars[k].length, k++) {
+        if (!chars[k].trim()) continue;            // spaces can hang past a wrap; judge by letters
+        range.setStart(node, idx); range.setEnd(node, idx + chars[k].length);
+        const rects = range.getClientRects(), r = rects[rects.length - 1];
+        if (!r) continue;
+        if (top !== null && r.top > top + 4) ends.push(k - 1);   // previous char ends a line
+        top = r.top;
       }
-    };
-    setTimeout(tick, 600);
+      ends.push(chars.length - 1);
+      el.textContent = "";
+      el.style.visibility = "";
+      return ends;
+    }
+
+    const BELL_BEFORE = 5;   // the bell rings a few letters before the end of each line
+    function startTyping() {
+      const ends = lineEnds();
+      const bells = new Set(ends.map(e => Math.max(0, e - BELL_BEFORE)));
+      const returns = new Set(ends.slice(0, -1));
+      let i = 0;
+      const tick = () => {
+        const n = i, c = chars[i++];
+        el.textContent += c;
+        key(c === " ");
+        if (bells.has(n)) setTimeout(ding, 30);
+        if (i >= chars.length) { setTimeout(carriageReturn, 350); return; }
+        let delay = 70 + Math.random() * 35;               // ~88 ms a key; with pauses, ~120 wpm
+        if (/[.!?]/.test(c)) delay += 125; else if (/[,;:]/.test(c)) delay += 60;
+        if (returns.has(n)) { setTimeout(carriageReturn, 120); delay += 120 + RETURN_MS; }
+        setTimeout(tick, delay);
+      };
+      setTimeout(tick, 600);
+    }
+    // Wait for the typewriter font so line breaks are measured with the real glyph widths.
+    (document.fonts?.ready ?? Promise.resolve()).then(startTyping);
   </script>
 </body>
 </html>
