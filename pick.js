@@ -29,6 +29,21 @@ export function stripLink(line) {
   return line.museum_url || null;
 }
 
+// The 1971 collection "Snoopy and 'It Was a Dark and Stormy Night'" on the Internet Archive.
+// Free to borrow; without borrowing, a search link (?q=) still opens the matching page as a preview,
+// so each line stores a word whose first match is its own page.
+export const BOOK = {
+  title: "Snoopy and “It Was a Dark and Stormy Night”",
+  year: 1971,
+  url: "https://archive.org/details/snoopyitwasdarks00schu",
+};
+
+export function bookLink(line) {
+  if (!line.book_page) return null;
+  const q = line.book_q ? `?q=${encodeURIComponent(line.book_q)}` : "";
+  return `${BOOK.url}/page/${line.book_page}/mode/1up${q}`;
+}
+
 // Which volume of Fantagraphics' "The Complete Peanuts" holds the strip.
 // Vol. 1 covers 1950–1952; every later volume covers two years (Vol. 8 = 1965–1966, Vol. 25 = 1999–2000).
 const HOOPLA_SERIES = "https://www.hoopladigital.com/series/complete-peanuts/3762099006";

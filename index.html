@@ -94,6 +94,12 @@
       <section class="panel manuscript" aria-live="polite">
         <div class="sheet"><p id="line"></p></div>
         <p class="meta" id="cite"></p>
+        <div id="ia" hidden>
+          <p class="meta">See it in <cite id="ia-title"></cite> (1971), free to read at the Internet Archive:</p>
+          <div class="links">
+            <a class="btn" id="ia-link" target="_blank" rel="noopener">Open the page in the book →</a>
+          </div>
+        </div>
         <p class="meta" id="book" hidden>Find this strip in <cite id="book-title"></cite>, free from a library:</p>
         <div class="links">
           <a class="btn" id="strip" target="_blank" rel="noopener" hidden>See the original at the Schulz Museum →</a>
@@ -195,7 +201,7 @@
   </main>
 
   <script type="module">
-    import { pickLine, stripDate, stripLink, completePeanuts } from "./pick.js?v=2";
+    import { pickLine, stripDate, stripLink, completePeanuts, bookLink, BOOK } from "./pick.js?v=3";
     const lines = await (await fetch("./lines.json", { cache: "no-cache" })).json();
     // ?id=N shows a specific line (handy for previewing); otherwise today's line.
     const wanted = Number(new URLSearchParams(location.search).get("id"));
@@ -211,6 +217,13 @@
     const show = (id, href) => { const a = document.getElementById(id); a.href = href; a.hidden = false; };
     const link = stripLink(line);
     if (link) show("strip", link);
+    // The 1971 collection on the Internet Archive, opened at this line's page.
+    const page = bookLink(line);
+    if (page) {
+      document.getElementById("ia-title").textContent = BOOK.title;
+      document.getElementById("ia-link").href = page;
+      document.getElementById("ia").hidden = false;
+    }
     // Point to the Complete Peanuts volume that holds this strip, via free library routes.
     const book = completePeanuts(line);
     if (book) {

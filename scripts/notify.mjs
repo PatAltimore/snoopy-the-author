@@ -1,7 +1,7 @@
 // Sends today's line to an ntfy topic. Run by .github/workflows/daily.yml.
 // Env: NTFY_TOPIC and SITE_URL (required unless DRY_RUN=true).
 import { readFile } from "node:fs/promises";
-import { pickLine, citation, stripLink, completePeanuts } from "../pick.js";
+import { pickLine, citation, stripLink, completePeanuts, bookLink } from "../pick.js";
 
 const topic = process.env.NTFY_TOPIC;
 const site = process.env.SITE_URL;
@@ -20,11 +20,15 @@ const payload = {
   message: line.strip_date ? `${line.text}\n— ${citation(line)}` : line.text,
   click: site,
 };
-// Free ways to see the strip: the museum record, else the library e-book of its volume.
+// Free ways to see the strip (ntfy shows up to three buttons).
+const actions = [];
+const page = bookLink(line);
+if (page) actions.push({ action: "view", label: "See it in the book", url: page });
 const link = stripLink(line);
+if (link) actions.push({ action: "view", label: "See the original", url: link });
 const book = completePeanuts(line);
-if (link) payload.actions = [{ action: "view", label: "See the original", url: link }];
-else if (book?.hoopla) payload.actions = [{ action: "view", label: `Vol. ${book.volume} on Hoopla`, url: book.hoopla }];
+if (book?.hoopla) actions.push({ action: "view", label: `Vol. ${book.volume} on Hoopla`, url: book.hoopla });
+if (actions.length) payload.actions = actions.slice(0, 3);
 
 console.log(JSON.stringify({ ...payload, topic: topic ? "(set)" : "(unset)" }, null, 2));
 if (dry) process.exit(0);
