@@ -1,8 +1,13 @@
 name: Daily Snoopy notification
 
+# 8:00 AM Pacific. GitHub schedules are UTC only, so both candidate times are
+# scheduled and the run sends only from the one that is 8 AM Pacific today:
+#   15:00 UTC = 8 AM PDT (summer), 16:00 UTC = 8 AM PST (winter).
+# GitHub may start a scheduled run up to ~30 min late.
 on:
   schedule:
-    - cron: "0 14 * * *"   # 14:00 UTC; GitHub may run it up to ~30 min late
+    - cron: "0 15 * * *"
+    - cron: "0 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,11 +18,28 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      - name: Is it 8 AM Pacific for this schedule?
+        id: when
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          send=true
+          if [ "$EVENT" = "schedule" ]; then
+            # Decide by which schedule fired (not the clock), so a late start doesn't matter.
+            if [ "$(TZ=America/Los_Angeles date +%Z)" = "PDT" ]; then want="0 15 * * *"; else want="0 16 * * *"; fi
+            [ "$SCHEDULE" = "$want" ] || send=false
+          fi
+          echo "send=$send" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT schedule='$SCHEDULE' send=$send"
       - uses: actions/checkout@v4
+        if: steps.when.outputs.send == 'true'
       - uses: actions/setup-node@v4
+        if: steps.when.outputs.send == 'true'
         with:
           node-version: 22
       - name: Send notification
+        if: steps.when.outputs.send == 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
