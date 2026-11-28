@@ -64,8 +64,6 @@
       min-height: 7.5rem;
     }
     #line { margin: 0; white-space: pre-wrap; }
-    #line.typing::after { content: "▌"; animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
     .meta { margin: 14px 2px 0; color: var(--muted); font-size: 1.05rem; }
     #strip {
       display: inline-block; margin-top: 10px; padding: 4px 14px;
@@ -78,16 +76,21 @@
     footer { margin-top: 20px; font-size: .85rem; color: var(--muted); text-align: center; }
 
     /* Off-panel typing sound effects and the page filling up in the typewriter. */
-    .sfx { font-family: "Patrick Hand", cursive; fill: var(--ink); transform-box: fill-box; transform-origin: center; }
-    .typing-now .sfx { animation: pop .45s ease-in-out infinite alternate; }
-    .typing-now .sfx.b { animation-delay: .22s; }
-    @keyframes pop { to { transform: translateY(-3px) scale(1.15); } }
+    /* Each "tap" pops up, bounces, and fades out, on a loop while typing; hidden otherwise. */
+    .sfx { font-family: "Patrick Hand", cursive; fill: var(--ink); opacity: 0;
+           transform-box: fill-box; transform-origin: center bottom; }
+    .typing-now .sfx { animation: tap 0.9s ease-out infinite; }
+    .typing-now .sfx.b { animation-delay: .3s; }
+    .typing-now .sfx.c { animation-delay: .6s; }
+    @keyframes tap {
+      0%   { opacity: 0; transform: translateY(6px) scale(.8); }
+      20%  { opacity: 1; transform: translateY(-5px) scale(1.12); }
+      35%  { transform: translateY(0) scale(1); }
+      50%  { opacity: 1; transform: translateY(-2px) scale(1.04); }
+      100% { opacity: 0; transform: translateY(-10px) scale(1); }
+    }
     .page-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
 
-    /* Reduced motion: the text still types out (it doesn't move), but nothing bounces or blinks. */
-    @media (prefers-reduced-motion: reduce) {
-      #line.typing::after, .typing-now .sfx { animation: none; }
-    }
   </style>
 </head>
 <body>
@@ -172,7 +175,7 @@
           <!-- sound effects from the empty spot in front of the keys -->
           <g transform="rotate(-8 236 0)"><text class="sfx a" x="226" y="4" font-size="16">tap</text></g>
           <g transform="rotate(7 266 -16)"><text class="sfx b" x="256" y="-12" font-size="16">tap</text></g>
-          <g transform="rotate(-4 290 2)"><text class="sfx a" x="282" y="6" font-size="13">tap</text></g>
+          <g transform="rotate(-4 290 2)"><text class="sfx c" x="282" y="6" font-size="13">tap</text></g>
         </svg>
         <p class="caption" id="kind">Snoopy is writing…</p>
       </figure>
@@ -204,8 +207,7 @@
       a.hidden = false;
     }
 
-    // Type the line out like a typewriter. This runs even when reduced motion is preferred:
-    // revealing text isn't movement; the bouncing "tap"s are switched off in CSS instead.
+    // Type the line out like a typewriter.
     const el = document.getElementById("line");
     const scene = document.querySelector(".scene");
     const pageLines = [...document.querySelectorAll(".page-line")];
