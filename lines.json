@@ -29,7 +29,7 @@
   { "id": 28, "kind": "misc", "text": "My plot is thickening.", "strip_date": null },
   { "id": 29, "kind": "misc", "text": "Stop raining on my novel!", "strip_date": null },
   { "id": 30, "kind": "misc", "text": "This twist in the plot will baffle my readers.", "strip_date": null },
-  { "id": 31, "kind": "misc", "text": "In Part Two, I'll tie all of this together.", "strip_date": null },
+  { "id": 31, "kind": "misc", "text": "In Part Two, I'll tie all of this together.", "strip_date": "1969-11-16" },
   { "id": 32, "kind": "misc", "text": "I may have written myself into a corner.", "strip_date": null },
   { "id": 33, "kind": "misc", "text": "For the first time in my life I know how Leo must have felt. Leo Tolstoy, that is!", "strip_date": null },
   { "id": 34, "kind": "misc", "text": "Here's the world-famous novelist walking to the mailbox to send his manuscript away.", "strip_date": null },
