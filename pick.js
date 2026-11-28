@@ -11,11 +11,11 @@ export function pickLine(lines, date = new Date()) {
   return lines[dayNumber(date) % lines.length];
 }
 
-// "Nov 16, 1969", or null when the strip date is unknown.
+// "Nov 16, 1969", or "May 1973" when only the month is known ("1973-05"), or null when unknown.
 export function stripDate(line) {
   if (!line.strip_date) return null;
   const [y, m, d] = line.strip_date.split("-").map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
+  return d ? `${MONTHS[m - 1]} ${d}, ${y}` : `${MONTHS[m - 1]} ${y}`;
 }
 
 // "Peanuts · Nov 16, 1969", or just "Peanuts" when the strip date is unknown.
