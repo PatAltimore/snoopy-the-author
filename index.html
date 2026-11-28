@@ -13,9 +13,8 @@
       --panel: #fffdf6;
       --ink: #1b1b1b;
       --muted: #5c574c;
-      --red: #d0312d;        /* doghouse red */
-      --red-dark: #a8231f;   /* side wall in shade */
-      --roof: #8b2b22;
+      --red: #e8231f;        /* doghouse red */
+      --sky-top: #8fbbe8;
       --grass: #6aa84f;
       --sky: #dcecf7;
       --sheet: #ffffff;
@@ -24,7 +23,7 @@
       /* It was a dark and stormy night. */
       :root {
         --paper: #151a24; --panel: #1e2533; --ink: #f1ede2; --muted: #a9a394;
-        --red: #c8443d; --red-dark: #9a2f2a; --roof: #7a2a22; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
+        --red: #c8443d; --sky-top: #141b2e; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
       }
     }
     * { box-sizing: border-box; }
@@ -93,32 +92,27 @@
     <div class="strip">
       <figure class="panel scene" style="margin:0" aria-label="A red doghouse with a shingled roof">
         <svg viewBox="0 0 400 230" role="img" aria-hidden="true">
-          <!-- clouds -->
-          <path class="ink" fill="var(--panel)" d="M34 52c-12 0-16-16-3-19 2-11 18-12 22-3 9-6 22 1 18 12 10 2 8 14-2 14H36z"/>
-          <path class="ink" fill="var(--panel)" d="M300 40c-10 0-13-13-2-16 2-9 15-10 18-2 8-5 19 1 15 10 8 2 7 12-2 12h-29z"/>
-          <!-- ground -->
-          <path class="ink" fill="var(--grass)" d="M-5 180c60-5 130-3 200-1s140 3 210-1v60H-5z"/>
           <defs>
-            <!-- scalloped shingles; rows run parallel to the ridge -->
-            <pattern id="sh" width="12" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-6.3)">
-              <rect width="12" height="10" fill="var(--red)"/>
-              <path d="M0 5a6 5 0 0 0 12 0M-6 10a6 5 0 0 0 12 0M6 10a6 5 0 0 0 12 0" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
-            </pattern>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--sky-top)"/>
+              <stop offset="1" stop-color="var(--sky)"/>
+            </linearGradient>
           </defs>
+          <rect width="400" height="230" fill="url(#skyG)"/>
+          <!-- ground with sketchy grass tufts along the horizon -->
+          <path fill="var(--grass)" d="M-5 176c70-3 140-2 210 0s140 2 200-1v60H-5z"/>
+          <path class="ink" fill="none" stroke-width="1.2" d="M1 177l2-4M-0 177l2-7M0 177l-0-5M13 178l-2-5M12 178l0-10M22 180l-0-5M22 180l0-7M34 176l-3-7M32 176l1-5M34 176l1-6M47 177l0-5M46 177l1-9M45 177l-2-10M59 179l3-7M54 179l2-7M59 179l-1-6M70 179l-0-10M69 179l1-4M80 180l1-6M78 180l-2-7M79 180l2-4M79 180l-1-5M83 180l-0-4M95 180l-1-6M92 180l3-9M91 180l-2-5M91 180l1-7M92 180l-0-4M104 178l1-7M104 178l2-4M105 178l2-9M114 178l-2-6M117 178l-2-7M126 176l1-10M124 176l-1-5M127 176l1-10M140 176l-0-7M135 176l-1-5M136 176l-2-9M135 176l0-10M135 176l-3-7M260 179l-2-8M258 179l-3-6M255 179l-1-6M273 180l-1-8M274 180l-2-4M271 180l-0-6M274 180l-3-8M274 180l1-6M288 176l-0-9M284 176l-1-9M288 176l-1-10M285 176l1-10M284 176l-2-5M302 179l-0-8M304 179l0-5M298 179l1-9M309 179l2-9M307 179l-1-6M308 179l-1-8M322 177l2-8M320 177l2-9M318 177l0-5M322 177l1-9M334 177l0-8M333 177l0-7M336 177l0-5M343 177l2-7M346 177l1-7M354 178l-0-7M357 178l2-8M357 178l0-6M357 178l-2-9M364 178l-2-7M362 178l2-5M376 179l3-9M377 179l-1-10M378 179l2-10M376 179l0-7M386 177l-1-6M388 177l-1-8M388 177l3-6M386 177l-2-10M144 199l-1-4M153 199l-1-8M162 199l1-7M171 199l1-7M180 199l-0-8M189 199l0-6M198 199l-1-6M207 199l1-5M216 199l2-5M225 199l-2-5M234 199l-1-4M243 199l-1-6M252 199l-2-5M261 199l2-4"/>
+          <!-- shadow under the house -->
+          <path class="ink" fill="none" stroke-width="1.6" d="M128 200c30 3 120 3 150-1"/>
           <!-- a loose page drifting away -->
-          <path class="ink" fill="var(--sheet)" d="M318 96l22-6 6 26-22 6z" stroke-width="2"/>
-          <path class="ink" fill="none" d="M324 102l12-3M326 108l12-3" stroke-width="1.2"/>
-          <!-- doghouse, three-quarter view: gable end with the door, long side receding -->
-          <path class="ink" fill="var(--red-dark)" d="M176 146 266 136v59l-90 10z"/>
-          <path class="ink" fill="var(--red)" d="M100 205v-59l38-56 38 56v59z"/>
-          <path class="ink" fill="#1b1b1b" d="M121 205v-27a17 17 0 0 1 34 0v27z"/>
-          <!-- steep shingled roof with deep overhang -->
-          <path fill="url(#sh)" d="M138 78 228 68l50 74-90 10z"/>
-          <path class="ink" fill="none" d="M138 78 228 68l50 74-90 10z"/>
-          <!-- roof edge on the gable end -->
-          <path class="ink" fill="var(--red)" d="M88 152 138 78l50 74-8 5-42-62-42 62z"/>
-          <!-- ridge cap -->
-          <path class="ink" fill="none" d="M138 78 228 68" stroke-width="5"/>
+          <path class="ink" fill="var(--sheet)" d="M56 86l22-6 6 26-22 6z" stroke-width="2"/>
+          <path class="ink" fill="none" d="M62 92l12-3M64 98l12-3" stroke-width="1.2"/>
+          <!-- doghouse, side view: narrow body under a wide, flat-topped roof -->
+          <path class="ink" fill="var(--red)" d="M150 140h104l1 58c-35 2-70 2-105 0z"/>
+          <path class="ink" fill="none" stroke-width="1.8" d="M152 156c30-1 70 1 100 0M151 171c35 1 70-1 102 0M152 186c30 1 66-1 100 0"/>
+          <path class="ink" fill="var(--red)" d="M144 62c40-2 82-2 120 0 6 22 18 50 28 74l2 6c-60 3-120 3-180 0l2-6c10-24 22-52 28-74z"/>
+          <path class="ink" fill="none" stroke-width="1.8" d="M137 84c40 1 90-1 134 0M128 106c50 1 100-1 152 0M120 126c56 1 110-1 168 0"/>
+          <path class="ink" fill="none" stroke-width="2.4" d="M117 136c58 2 116 2 175 0"/>
         </svg>
         <p class="caption" id="kind">Snoopy is writing…</p>
       </figure>
