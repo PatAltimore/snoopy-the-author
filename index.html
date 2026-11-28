@@ -15,6 +15,7 @@
       --muted: #5c574c;
       --red: #e8231f;        /* doghouse red */
       --sky-top: #8fbbe8;
+      --tw-blue: #2f6fd6;
       --grass: #6aa84f;
       --sky: #dcecf7;
       --sheet: #ffffff;
@@ -23,7 +24,7 @@
       /* It was a dark and stormy night. */
       :root {
         --paper: #151a24; --panel: #1e2533; --ink: #f1ede2; --muted: #a9a394;
-        --red: #c8443d; --sky-top: #141b2e; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
+        --red: #c8443d; --sky-top: #141b2e; --tw-blue: #3f74c4; --grass: #3d6b34; --sky: #2a3550; --sheet: #f4f1e8;
       }
     }
     * { box-sizing: border-box; }
@@ -90,7 +91,7 @@
     </header>
 
     <div class="strip">
-      <figure class="panel scene" style="margin:0" aria-label="A red doghouse with a shingled roof">
+      <figure class="panel scene" style="margin:0" aria-label="A red doghouse with a typewriter on the roof">
         <svg viewBox="0 0 400 230" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
@@ -131,6 +132,16 @@
             <path class="ink" fill="none" stroke-width="2.6" d="M143 63c-6 22-18 50-28 74l-1 5c62 3 120 2 180-1l-2-5c-10-23-22-51-28-74"/>
             <path class="ink" fill="none" stroke-width="1.6" d="M139 84c30 1 60-1 86 0M233 84.5c14 0 26-.5 36 0M131 106c46 1 84-1 118 0M256 105.5c8 0 16 .5 22 0M122 126c38 1 70-1 100 0M231 126c20 1 40-1 55 0"/>
             <path class="ink" fill="none" stroke-width="2.2" d="M117 136c40 1.5 80 2 118 1M242 137c18 0 34-.5 50-1"/>
+            <!-- typewriter on the roof -->
+            <g transform="translate(186 61) scale(1.35) translate(-186 -61)">
+            <path class="ink" fill="var(--sheet)" stroke-width="1.8" d="M170 43c0-7 1-14 2-21 9 0 18-1 27 0 1 7 1 14 1 21"/>
+            <path class="ink" fill="none" stroke-width="1" d="M175 28c6 0 12 0 19 0M175 33c5 0 10 0 15 0"/>
+            <path class="ink" fill="var(--tw-blue)" stroke-width="2.2" d="M157 61c1-5 3-10 5-14 15-1 31-1 46 0 2 4 4 9 6 14-19 1-38 1-57 0z"/>
+            <path class="ink" fill="#3a3a3a" stroke-width="2" d="M160 41c17-1 35-1 52 0 1 2 1 4 0 7-17 1-35 1-52 0-1-2-1-5 0-7z"/>
+            <path class="ink" fill="#3a3a3a" stroke-width="1.6" d="M154 44.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0M212 44.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+            <path class="ink" fill="none" stroke-width="1.8" d="M215 41c3-2 6-4 9-5"/>
+            <path class="ink" fill="var(--sheet)" stroke-width="1" d="M166 55a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M174 55a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M182 55a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M190 55a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M198 55a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"/>
+            </g>
           </g>
         </svg>
         <p class="caption" id="kind">Snoopy is writing…</p>
