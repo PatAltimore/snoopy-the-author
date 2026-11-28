@@ -417,30 +417,40 @@
 
     // Where does the text wrap on the sheet? Lay the whole line out invisibly and
     // note the index of the last character on each visual line.
-    function lineEnds() {
+    // Lay the whole line out invisibly to find (a) the last character on each visual line,
+    // for carriage returns, and (b) where each line comes within a few letters of the paper's
+    // right edge, for the bell. Short lines that never get near the margin don't ring.
+    const BELL_LETTERS = 5;
+    function layout() {
       el.style.visibility = "hidden";
       el.textContent = line.text;
-      const node = el.firstChild, range = document.createRange(), ends = [];
-      let top = null;
+      const node = el.firstChild, range = document.createRange();
+      const ends = [], bells = new Set();
+      // Measure in the paper's own (untilted) coordinates: the sheet is rotated slightly.
+      const box = el.getBoundingClientRect();
+      const charW = (() => { range.setStart(node, 0); range.setEnd(node, 1); return range.getBoundingClientRect().width || 10; })();
+      const bellX = el.clientWidth - BELL_LETTERS * charW;
+      let top = null, rang = false;
       for (let k = 0, idx = 0; k < chars.length; idx += chars[k].length, k++) {
         if (!chars[k].trim()) continue;            // spaces can hang past a wrap; judge by letters
         range.setStart(node, idx); range.setEnd(node, idx + chars[k].length);
         const rects = range.getClientRects(), r = rects[rects.length - 1];
         if (!r) continue;
-        if (top !== null && r.top > top + 4) ends.push(k - 1);   // previous char ends a line
+        if (top !== null && r.top > top + 4) { ends.push(k - 1); rang = false; }  // new visual line
         top = r.top;
+        if (!rang && r.right - box.left >= bellX) { bells.add(k); rang = true; }
       }
       ends.push(chars.length - 1);
       el.textContent = "";
       el.style.visibility = "";
-      return ends;
+      return { ends, bells };
     }
 
-    const BELL_BEFORE = 5;   // the bell rings a few letters before the end of each line
     function startTyping() {
-      const ends = lineEnds();
-      const bells = new Set(ends.map(e => Math.max(0, e - BELL_BEFORE)));
+      const { ends, bells } = layout();
       const returns = new Set(ends.slice(0, -1));
+      if (new URLSearchParams(location.search).has("debug"))
+        console.log("typewriter", { lineEnds: ends, bellsAt: [...bells], text: line.text });
       let i = 0;
       const tick = () => {
         const n = i, c = chars[i++];
