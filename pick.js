@@ -11,11 +11,17 @@ export function pickLine(lines, date = new Date()) {
   return lines[dayNumber(date) % lines.length];
 }
 
+// "Nov 16, 1969", or null when the strip date is unknown.
+export function stripDate(line) {
+  if (!line.strip_date) return null;
+  const [y, m, d] = line.strip_date.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
 // "Peanuts · Nov 16, 1969", or just "Peanuts" when the strip date is unknown.
 export function citation(line) {
-  if (!line.strip_date) return "Peanuts";
-  const [y, m, d] = line.strip_date.split("-").map(Number);
-  return `Peanuts · ${MONTHS[m - 1]} ${d}, ${y}`;
+  const date = stripDate(line);
+  return date ? `Peanuts · ${date}` : "Peanuts";
 }
 
 // Free link to the original strip (Schulz Museum record), or null.

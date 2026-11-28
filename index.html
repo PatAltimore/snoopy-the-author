@@ -166,13 +166,17 @@
   </main>
 
   <script type="module">
-    import { pickLine, citation, stripLink } from "./pick.js";
+    import { pickLine, stripDate, stripLink } from "./pick.js";
     const lines = await (await fetch("./lines.json")).json();
     const line = pickLine(lines);
 
-    document.getElementById("date").textContent = new Date().toISOString().slice(0, 10);
+    // Header shows when the strip ran, not today's date.
+    const date = stripDate(line);
+    const dateEl = document.getElementById("date");
+    dateEl.textContent = date ?? "Strip date unknown";
+    if (date) dateEl.title = "Date this strip was published";
     document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel…" : "The world-famous author muses…";
-    document.getElementById("cite").textContent = citation(line);
+    document.getElementById("cite").textContent = "Peanuts by Charles M. Schulz";
     const link = stripLink(line);
     if (link) {
       const a = document.getElementById("strip");
