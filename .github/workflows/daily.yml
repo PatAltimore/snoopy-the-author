@@ -1,17 +1,17 @@
 name: Daily Snoopy notification
 
-# 8:00 AM Pacific. GitHub schedules are UTC only, so both candidate times are
+# About 8 AM Pacific. GitHub schedules are UTC only, so both candidate times are
 # scheduled and the run sends only from the one that is 8 AM Pacific today:
-#   15:00 UTC = 8 AM PDT (summer), 16:00 UTC = 8 AM PST (winter).
-# GitHub may start a scheduled run up to ~30 min late.
+#   15:xx UTC = 8 AM PDT (summer), 16:xx UTC = 8 AM PST (winter).
+# Minutes past the hour on purpose: GitHub says runs at :00 are the most likely
+# to be delayed or dropped under load. Runs can still start ~30 min late.
 on:
   schedule:
-    - cron: "0 15 * * *"
-    - cron: "0 16 * * *"
+    - cron: "3 15 * * *"
+    - cron: "3 16 * * *"
   workflow_dispatch:
 
 permissions:
-  actions: write   # lets the keepalive step re-enable this workflow
   contents: read
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
           send=true
           if [ "$EVENT" = "schedule" ]; then
             # Decide by which schedule fired (not the clock), so a late start doesn't matter.
-            if [ "$(TZ=America/Los_Angeles date +%Z)" = "PDT" ]; then want="0 15 * * *"; else want="0 16 * * *"; fi
+            if [ "$(TZ=America/Los_Angeles date +%Z)" = "PDT" ]; then want="3 15 * * *"; else want="3 16 * * *"; fi
             [ "$SCHEDULE" = "$want" ] || send=false
           fi
           echo "send=$send" >> "$GITHUB_OUTPUT"
@@ -44,9 +44,3 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: node scripts/notify.mjs
-      # Scheduled workflows are disabled after 60 days without repo activity.
-      - name: Keepalive (best effort)
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"
