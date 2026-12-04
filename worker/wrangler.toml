@@ -1,0 +1,12 @@
+name = "snoopy-the-author"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 8 AM Pacific is 15:03 UTC in summer (PDT) and 16:03 UTC in winter (PST); the worker sends from whichever matches.
+[triggers]
+crons = ["3 15 * * *", "3 16 * * *"]
+
+# Push subscriptions (one key per browser).
+[[kv_namespaces]]
+binding = "SUBS"
+id = "11f92e03e7ad44d992ec63981f1c4aae"

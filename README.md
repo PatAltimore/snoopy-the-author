@@ -3,24 +3,38 @@
 A line from Snoopy's novel (or a miscellaneous Snoopy comment) every day.
 
 - **Site** (GitHub Pages): `index.html` shows today's line, the strip's date, and a free link to the original when one exists.
-- **Notification**: a scheduled GitHub Action sends the line to [ntfy.sh](https://ntfy.sh). Tapping the notification opens the site; when a museum record exists, a "See the original" button opens it.
-- No backend. Both the page and the Action call `pick.js`, which chooses the line from the UTC date, so they always agree.
+- **Notifications**: browser Web Push. The page's "Turn on daily notifications" button subscribes the browser (on iPhone, after Add to Home Screen). A small Cloudflare Worker (`worker/`) stores the subscriptions and sends the day's line at 8 AM Pacific on a Cloudflare cron. Tapping the notification opens the site.
+- The page, the worker, and `pick.js` choose the line from the UTC date, so they always agree. The worker reads `lines.json` from the live site, so editing lines needs no worker redeploy.
 
 ## Setup
 
-1. Push this folder to a GitHub repo.
-2. **Pages**: Settings -> Pages -> deploy from branch `main`, folder `/ (root)`.
-3. **Topic**: pick a long random topic name (anyone who knows it can read or post to it), e.g. `snoopy-author-7f3k9q2x`. Add it as a repo secret: Settings -> Secrets and variables -> Actions -> `NTFY_TOPIC`.
-4. **Phone**: install the ntfy app (iOS/Android) and subscribe to that topic.
-5. Test: Actions tab -> "Daily Snoopy notification" -> Run workflow.
+1. Push this folder to a GitHub repo. **Pages**: Settings -> Pages -> deploy from branch `main`, folder `/ (root)`.
+2. Deploy the worker (free Cloudflare account):
 
-Change the send time in `.github/workflows/daily.yml` (cron is UTC; GitHub can run it late).
+   ```powershell
+   cd worker
+   npm install
+   npx wrangler login
+   npx wrangler kv namespace create SUBS        # put the printed id in wrangler.toml
+   npx wrangler secret put VAPID_PRIVATE_JWK    # paste the private key JSON (see below)
+   npx wrangler deploy                          # prints https://snoopy-the-author.<you>.workers.dev
+   ```
+
+3. In `index.html`, set `PUSH_API` to the worker URL and `VAPID_PUBLIC_KEY` to the matching public key.
+
+**VAPID keys** identify this site to the browsers' push services. Make a pair with
+`node --input-type=module -e "const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);console.log(JSON.stringify(await crypto.subtle.exportKey('jwk',k.privateKey)))"`.
+The JSON is the private key (keep it secret: only in the worker secret and `worker/.dev.vars`). The public key is printed by
+`node --input-type=module -e "import('./worker/src/webpush.js').then(m=>console.log(m.vapidPublicKey(JSON.parse(process.argv[1]))))" '<jwk json>'`.
+
+The free Workers plan allows about 50 outgoing requests per run, so one cron run can notify roughly 45 subscribers.
 
 ## Local checks
 
 ```powershell
-$env:DRY_RUN="true"; node scripts/notify.mjs     # print today's payload
-npx serve .                                      # preview the site
+python -m http.server 8123                       # site at http://localhost:8123 (uses the local worker)
+cd worker; npx wrangler dev --test-scheduled     # worker at http://localhost:8787; needs worker/.dev.vars
+curl "http://localhost:8787/__scheduled?cron=3+16+*+*+*"   # run the daily send now (set ALWAYS_SEND=true in .dev.vars)
 ```
 
 ## Adding strip links
@@ -29,7 +43,7 @@ Only free sources are used.
 
 - `strip_date` (`"YYYY-MM-DD"` or `null`): shown as "Peanuts · Nov 16, 1969". With the date you can find the strip in *The Complete Peanuts* (one volume per two years, often at public libraries).
 - `date_source` (optional): where the date came from, so it can be rechecked. Only add a date when a source ties that line to that day.
-- `museum_url` (optional): a record in the [Schulz Museum digital collection](https://schulzmuseum.pastperfectonline.com/). Search it by keyword; each record shows the publication date and the original art. When set, the page and the notification link to it. The museum holds about 8,000 of the ~17,900 strips, so many lines will not have one.
+- `museum_url` (optional): a record in the [Schulz Museum digital collection](https://schulzmuseum.pastperfectonline.com/). Search it by keyword; each record shows the publication date and the original art. When set, the page links to it. The museum holds about 8,000 of the ~17,900 strips, so many lines will not have one.
 
 GoComics links are not used because its archive beyond the last couple of weeks is paid.
 

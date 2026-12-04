@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snoopy the Author</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f50f0f">
+  <meta name="apple-mobile-web-app-title" content="Snoopy">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
@@ -90,7 +95,9 @@
     .phone ol { margin: 12px 0 0; padding-left: 1.3em; }
     .phone li { margin-bottom: 14px; }
     .phone li .meta { margin-top: 6px; }
-    .phone code { font-family: "Special Elite", monospace; background: var(--paper); padding: 0 4px; border: 1px solid var(--ink); word-break: break-all; }
+    .push-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 6px; }
+    .push-row .btn[disabled] { opacity: .5; cursor: default; transform: none; }
+    #push-status:empty { display: none; }
     .qr-wrap { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
     #qr { background: #fff; padding: 6px; border: 2.5px solid var(--ink); line-height: 0; flex: none; }
     #qr svg { width: 120px; height: 120px; }
@@ -214,23 +221,21 @@
 
     <section class="panel phone" id="phone">
       <h2>Get the daily line on your phone</h2>
-      <p class="meta">Free, no account needed. A notification arrives each morning around 8 AM Pacific; tap it to open this page. The notifications are private, so you'll need the topic name from whoever shared this page with you.</p>
-      <ol>
-        <li>
-          <strong>Install the free ntfy app</strong>
-          <div class="links">
-            <a class="btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone: App Store →</a>
-            <a class="btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android: Google Play →</a>
-          </div>
-        </li>
-        <li>
-          <strong>Ask for the topic name and subscribe</strong>
-          <p class="meta">Get the Snoopy the Author topic name from whoever shared this page. Then in ntfy, tap <strong>+</strong>, enter the topic, and tap <strong>Subscribe</strong>. Keep the name to yourself: anyone who has it can subscribe.</p>
-        </li>
-      </ol>
+      <p class="meta">Free, no app store or account. A notification arrives each morning around 8 AM Pacific; tap it to open this page.</p>
+      <div id="ios-steps" hidden>
+        <p class="meta">On iPhone or iPad, add this page to your Home Screen first:</p>
+        <ol>
+          <li>Tap <strong>Share</strong> (the square with the arrow), then <strong>Add to Home Screen</strong>.</li>
+          <li>Open <strong>Snoopy</strong> from your Home Screen and tap <strong>Turn on daily notifications</strong> there.</li>
+        </ol>
+      </div>
+      <div class="push-row">
+        <button class="btn" id="push-btn" type="button" hidden>Turn on daily notifications</button>
+        <span class="meta" id="push-status" role="status"></span>
+      </div>
       <div class="qr-wrap">
         <div id="qr" aria-hidden="true"></div>
-        <p class="meta">On a computer? Scan this with your phone's camera to open this page there and install the app.</p>
+        <p class="meta">On a computer? Scan this with your phone's camera to open this page there.</p>
       </div>
     </section>
 
@@ -243,7 +248,65 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script>
-    // Phone setup. The ntfy topic is private (shared by the owner), so the page never contains it.
+    // Daily notifications: browser Web Push, sent by the Cloudflare Worker in worker/.
+    (async () => {
+      const PUSH_API = location.hostname === "localhost" ? "http://localhost:8787" : "https://snoopy-the-author.snoopy-the-author-push.workers.dev";
+      const VAPID_PUBLIC_KEY = "BIK_SkhlMzBp5p7R2S0DiGjnh5W8BYybinXtJrnNh-r-OeUuUKjxg83gwfqgf_bD4TUVqusEi5533YbwHXc6nF0";
+      const btn = document.getElementById("push-btn");
+      const status = document.getElementById("push-status");
+      const say = msg => { status.textContent = msg; };
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+      if (!("serviceWorker" in navigator && "PushManager" in window && "Notification" in window)) {
+        // iPhone Safari only offers notifications to pages added to the Home Screen (iOS 16.4+).
+        if (isIOS && !standalone) document.getElementById("ios-steps").hidden = false;
+        else say("This browser can't receive notifications. Try Chrome, Edge, Firefox, or Safari.");
+        return;
+      }
+
+      const post = (path, data) => fetch(PUSH_API + path, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+      }).then(async r => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status); });
+
+      let reg, sub;
+      try {
+        reg = await navigator.serviceWorker.register("sw.js");
+        sub = await reg.pushManager.getSubscription();
+      } catch (e) { say("Notifications aren't available here."); return; }
+
+      const render = () => {
+        btn.hidden = false;
+        btn.disabled = false;
+        btn.textContent = sub ? "Turn off daily notifications" : "Turn on daily notifications";
+        if (Notification.permission === "denied" && !sub) say("Notifications are blocked for this site. Allow them in your browser's site settings, then try again.");
+      };
+      render();
+      // Keep the server's copy in sync (it drops subscriptions the push service reports as gone).
+      if (sub) post("/subscribe", { subscription: sub.toJSON() }).catch(() => {});
+
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        try {
+          if (sub) {
+            await post("/unsubscribe", { endpoint: sub.endpoint }).catch(() => {});
+            await sub.unsubscribe();
+            sub = null;
+            say("Daily notifications are off.");
+          } else {
+            if (await Notification.requestPermission() !== "granted") { say("Notifications weren't allowed."); render(); return; }
+            sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: VAPID_PUBLIC_KEY });
+            say("Signing you up…");
+            await post("/subscribe", { subscription: sub.toJSON(), welcome: true });
+            say("You're signed up. Today's line is on its way as a test, then a new one every morning.");
+          }
+        } catch (e) {
+          say(`Something went wrong (${e.message}). Please try again.`);
+        }
+        render();
+      });
+    })();
+
     (() => {
       // QR code of this page's setup section, for visitors on a computer.
       try {
