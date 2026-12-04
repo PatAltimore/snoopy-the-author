@@ -1,4 +1,4 @@
-// Shared by the web page (browser) and the notify script (Node).
+// Shared by the web page (browser) and the push worker (Cloudflare).
 // Picks the line for a given UTC calendar day, so both always agree.
 const DAY_MS = 86_400_000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
