@@ -250,7 +250,7 @@
   <script>
     // Daily notifications: browser Web Push, sent by the Cloudflare Worker in worker/.
     (async () => {
-      const PUSH_API = location.hostname === "localhost" ? "http://localhost:8787" : "https://snoopy-the-author.snoopy-the-author-push.workers.dev";
+      const PUSH_API = location.hostname === "localhost" ? "http://localhost:8787" : "https://snoopy-the-author.pataltimore.workers.dev";
       const VAPID_PUBLIC_KEY = "BIK_SkhlMzBp5p7R2S0DiGjnh5W8BYybinXtJrnNh-r-OeUuUKjxg83gwfqgf_bD4TUVqusEi5533YbwHXc6nF0";
       const btn = document.getElementById("push-btn");
       const status = document.getElementById("push-status");
