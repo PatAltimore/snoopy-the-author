@@ -77,3 +77,23 @@ export function completePeanuts(line) {
     library: `https://search.worldcat.org/search?q=${encodeURIComponent(search)}`,
   };
 }
+
+// Fantagraphics' "Peanuts Every Sunday" collects the Sunday strips in color: 1952–1955, then five years
+// per volume (1956–1960 … 1996–2000). Hoopla carries all ten, so a Sunday strip from any year can be read there.
+// A line stores es_page, the printed page number of its Sunday strip.
+const EVERY_SUNDAY = {
+  1952: 15166019, 1956: 15170871, 1961: 15170822, 1966: 15171320, 1971: 15172038,
+  1976: 15170955, 1981: 15172025, 1986: 15171641, 1991: 15171636, 1996: 15166449,
+};
+
+export function everySunday(line) {
+  if (!line.es_page || !line.strip_date) return null;
+  const year = Number(line.strip_date.slice(0, 4));
+  const start = year <= 1955 ? 1952 : 1956 + 5 * Math.floor((year - 1956) / 5);
+  const end = start === 1952 ? 1955 : start + 4;
+  return {
+    title: `Peanuts Every Sunday ${start}–${end}`,
+    page: line.es_page,
+    hoopla: `${HOOPLA}peanuts-every-sunday-${start}-${end}/${EVERY_SUNDAY[start]}`,
+  };
+}
