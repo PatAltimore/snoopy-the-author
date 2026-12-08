@@ -188,11 +188,13 @@
             </g>
             <!-- typewriter on the roof, side view, keys facing right where the typist would sit -->
             <g transform="translate(151 21) scale(0.9) translate(-150 -61)">
+            <g id="tw-paper">
             <!-- paper curling up and back out of the platen -->
-            <path class="ink" fill="var(--sheet)" stroke-width="1.8" d="M160 41c-3-6-8-11-15-14-3-1-6-1-8 0 3 3 5 7 6 11 5 1 11 2 17 3z"/>
-            <path class="ink" fill="none" stroke-width="1" d="M141 30c4 1 8 2 11 4"/>
-            <path class="ink" fill="none" stroke-width="1" d="M143 34c3 1 7 2 10 3"/>
-            <path class="ink" fill="none" stroke-width="1" d="M146 37.5c3 .5 6 1 9 1.5"/>
+            <path stroke="var(--ink)" stroke-linejoin="round" fill="var(--sheet)" stroke-width="1.2" d="M160 41c-3-6-8-11-15-14-3-1-6-1-8 0 3 3 5 7 6 11 5 1 11 2 17 3z"/>
+            <path stroke="var(--ink)" stroke-linecap="round" fill="none" stroke-width="0.7" d="M141 30c4 1 8 2 11 4"/>
+            <path stroke="var(--ink)" stroke-linecap="round" fill="none" stroke-width="0.7" d="M143 34c3 1 7 2 10 3"/>
+            <path stroke="var(--ink)" stroke-linecap="round" fill="none" stroke-width="0.7" d="M146 37.5c3 .5 6 1 9 1.5"/>
+            </g>
             <!-- carriage return lever -->
             <path class="ink" fill="none" stroke-width="1.8" d="M155 44c-3-2-5-4-6-7"/>
             <path class="ink" fill="#9a9a9a" stroke-width="1.2" d="M146.5 36.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
@@ -211,11 +213,11 @@
                (the panel's top edge crops him); his arms reach the keys and tap in time with the typing -->
           <g filter="url(#rough2)" class="paws rest" id="paws">
             <g class="paw" id="paw-far">
-              <path fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" d="M219 -18c-7 9-15 19-23.5 28"/>
-              <circle fill="var(--ink)" cx="194" cy="11.5" r="6.9"/>
-              <path fill="none" stroke="#ededed" stroke-width="6.8" stroke-linecap="round" d="M219 -18c-7 9-15 19-23.5 28"/>
-              <circle fill="#ededed" cx="194" cy="11.5" r="5.8"/>
-              <path fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" transform="translate(9.5 4) rotate(-90 181.8 7.2)" d="M180.4 5.4c.8.9 1.1 2.3.7 3.7M183 4.9c.8 1 1.1 2.5.6 4"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" d="M219 -18c-8 8-17 17-26.5 24"/>
+              <circle fill="var(--ink)" cx="191" cy="4.5" r="6.9"/>
+              <path fill="none" stroke="#ededed" stroke-width="6.8" stroke-linecap="round" d="M219 -18c-8 8-17 17-26.5 24"/>
+              <circle fill="#ededed" cx="191" cy="4.5" r="5.8"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" transform="translate(6.5 -3) rotate(-90 181.8 7.2)" d="M180.4 5.4c.8.9 1.1 2.3.7 3.7M183 4.9c.8 1 1.1 2.5.6 4"/>
             </g>
             <!-- slim body: flat front, round bottom -->
             <path stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" fill="#fff" stroke-width="1.1" d="M210 -22c0 12 0 23 2 31 2 8 8 12 15 12h11c9 0 15-6 15-13 0-7-4-12-8-17-3-4-5-8-6-13z"/>
@@ -224,11 +226,11 @@
             <!-- little tail that wags -->
             <g class="tail"><path transform="translate(-5 0)" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" fill="#fff" stroke-width="1.1" d="M257 6c3-1 6-4 6.5-8 .3 3-.6 7-4 9.5z"/></g>
             <g class="paw" id="paw-near">
-              <path fill="none" stroke="var(--ink)" stroke-width="9.4" stroke-linecap="round" d="M215 -14c-10 6-20 13-30 20.5"/>
-              <circle fill="var(--ink)" cx="183" cy="7" r="7.6"/>
-              <path fill="none" stroke="#fff" stroke-width="7.2" stroke-linecap="round" d="M215 -14c-10 6-20 13-30 20.5"/>
-              <circle fill="#fff" cx="183" cy="7" r="6.5"/>
-              <path fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" transform="translate(11 3) rotate(-90 169 3.6)" d="M167.4 1.6c.9 1 1.2 2.6.8 4.2M170.4 1c.9 1.1 1.2 2.8.7 4.5"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="9.4" stroke-linecap="round" d="M215 -14c-10 5-20 11-30 16"/>
+              <circle fill="var(--ink)" cx="183" cy="2.5" r="7.6"/>
+              <path fill="none" stroke="#fff" stroke-width="7.2" stroke-linecap="round" d="M215 -14c-10 5-20 11-30 16"/>
+              <circle fill="#fff" cx="183" cy="2.5" r="6.5"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" transform="translate(11 -1.5) rotate(-90 169 3.6)" d="M167.4 1.6c.9 1 1.2 2.6.8 4.2M170.4 1c.9 1.1 1.2 2.8.7 4.5"/>
               <!-- white over the arm's back end, so the shoulder blends into the body without an outline -->
               <ellipse fill="#fff" cx="217.5" cy="-14" rx="5.6" ry="5.4"/>
             </g>
@@ -522,6 +524,19 @@
         setTimeout(() => paw.classList.remove("down"), 45);
       };
       const rest = on => pawGroup.classList.toggle("rest", on);
+      // Each carriage return feeds the paper out of the roller a little further (it grows from inside the roller).
+      const paper = document.getElementById("tw-paper");
+      let paperScale = 1;
+      const feedPaper = () => {
+        const from = paperScale, to = Math.min(paperScale + 0.1, 1.5), t0 = performance.now();
+        paperScale = to;
+        const step = now => {
+          const k = Math.min((now - t0) / RETURN_MS, 1), s = from + (to - from) * (1 - (1 - k) ** 2);
+          paper.setAttribute("transform", `translate(158 45) scale(${s}) translate(-158 -45)`);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
 
       let i = 0;
       const tick = () => {
@@ -530,11 +545,11 @@
         key(c === " ");
         tap(c === " ");
         if (bells.has(n)) setTimeout(ding, 30);
-        if (i >= chars.length) { setTimeout(() => { rest(true); carriageReturn(); }, 350); return; }
+        if (i >= chars.length) { setTimeout(() => { rest(true); carriageReturn(); feedPaper(); }, 350); return; }
         let delay = 70 + Math.random() * 35;               // ~88 ms a key; with pauses, ~120 wpm
         if (/[.!?]/.test(c)) delay += 125; else if (/[,;:]/.test(c)) delay += 60;
         if (returns.has(n)) {
-          setTimeout(() => { rest(true); carriageReturn(); }, 120);
+          setTimeout(() => { rest(true); carriageReturn(); feedPaper(); }, 120);
           setTimeout(() => rest(false), 120 + RETURN_MS);
           delay += 120 + RETURN_MS;
         }
