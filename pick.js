@@ -46,8 +46,19 @@ export function bookLink(line) {
 
 // Which volume of Fantagraphics' "The Complete Peanuts" holds the strip.
 // Vol. 1 covers 1950–1952; every later volume covers two years (Vol. 8 = 1965–1966, Vol. 25 = 1999–2000).
-const HOOPLA_SERIES = "https://www.hoopladigital.com/series/complete-peanuts/3762099006";
-const HOOPLA_LAST_VOLUME = 8; // Hoopla's series page lists Vols. 1–8
+// Each volume Hoopla carries (Vols. 1–8, 1950–1966), opened at its title page where a library card can borrow it.
+// Hoopla's viewer can't open at a given page, so a line also stores cp_page, the printed page number of its strip.
+const HOOPLA = "https://www.hoopladigital.com/comic/";
+const HOOPLA_VOLUMES = {
+  1: "the-complete-peanuts-vol-1-1950-1952-charles-m-schulz/12229538",
+  2: "the-complete-peanuts-vol-2-1953-1954-charles-m-schulz/12398450",
+  3: "the-complete-peanuts-vol-3-1955-1956-charles-m-schulz/13377664",
+  4: "the-complete-peanuts-vol-4-1957-1958-charles-m-schulz/12443995",
+  5: "the-complete-peanuts-vol-5-1959-1960-charles-m-schulz/13439006",
+  6: "the-complete-peanuts-vol-6-1961-1962-charles-m-schulz/13377676",
+  7: "the-complete-peanuts-vol-7-1963-1964-charles-m-schulz/13377670",
+  8: "the-complete-peanuts-vol-8-1965-1966-charles-m-schulz/13377672",
+};
 
 export function completePeanuts(line) {
   if (!line.strip_date) return null;
@@ -61,7 +72,8 @@ export function completePeanuts(line) {
     volume,
     years,
     title: `The Complete Peanuts, Vol. ${volume} (${years})`,
-    hoopla: volume <= HOOPLA_LAST_VOLUME ? HOOPLA_SERIES : null,
+    page: line.cp_page ?? null,
+    hoopla: HOOPLA_VOLUMES[volume] ? HOOPLA + HOOPLA_VOLUMES[volume] : null,
     library: `https://search.worldcat.org/search?q=${encodeURIComponent(search)}`,
   };
 }

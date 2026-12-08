@@ -49,6 +49,8 @@ GoComics links are not used because its archive beyond the last couple of weeks 
 
 When a line has a `strip_date`, the page also names the *Complete Peanuts* volume that contains it (Vol. 1 = 1950–1952, then two years per volume up to Vol. 25 = 1999–2000) and links to free library routes: Hoopla's e-books (Vols. 1–8, 1950–1966) and a WorldCat search to find the volume at a nearby library.
 
+- `cp_page` (optional): the printed page number of the strip in its *Complete Peanuts* volume. The page shows it next to the volume and on the Hoopla button. Hoopla's viewer can't be linked to a page, so the button opens the volume's Hoopla page and readers go to that page. Vol. 8's index lists "It was a dark and stormy night" only on pages 84–85 (July 12–17, 1965), so line 1 is the only line with a Hoopla strip; later novel strips are in Vols. 9+, which Hoopla doesn't carry.
+
 Lines from the 1971 collection *Snoopy and "It Was a Dark and Stormy Night"* link to their page in the [Internet Archive copy](https://archive.org/details/snoopyitwasdarks00schu), free to borrow:
 
 - `book_page`: the viewer page index, e.g. `"n20"`.

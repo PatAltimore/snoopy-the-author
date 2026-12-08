@@ -1,5 +1,5 @@
 [
-  { "id": 1, "kind": "novel", "text": "It was a dark and stormy night.", "strip_date": "1965-07-12", "date_source": "peanuts.com World-Famous Author page; Wikiquote; Wikibooks Complete Peanuts annotations", "book_page": "n11" },
+  { "id": 1, "kind": "novel", "text": "It was a dark and stormy night.", "strip_date": "1965-07-12", "date_source": "peanuts.com World-Famous Author page; Wikiquote; Wikibooks Complete Peanuts annotations", "book_page": "n11", "cp_page": 84 },
   { "id": 2, "kind": "novel", "text": "Suddenly, a shot rang out! A door slammed. The maid screamed.", "strip_date": null, "book_page": "n15", "book_q": "Suddenly" },
   { "id": 3, "kind": "novel", "text": "Suddenly, a pirate ship appeared on the horizon!", "strip_date": null, "book_page": "n20", "book_q": "appeared" },
   { "id": 4, "kind": "novel", "text": "While millions of people were starving, the king lived in luxury.", "strip_date": null, "book_page": "n25", "book_q": "millions" },
