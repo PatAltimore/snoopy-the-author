@@ -104,7 +104,6 @@
     @media (max-width: 600px), (pointer: coarse) { .qr-wrap { display: none; } }
     footer { margin-top: 20px; font-size: .85rem; color: var(--muted); text-align: center; }
 
-    .sign-text { font-family: "Patrick Hand", cursive; fill: #1b1b1b; letter-spacing: .04em; }
     /* Paws hover just above the keys, drop onto one with each keystroke, and lift off while the carriage returns. */
     .paw { transition: transform 70ms ease-out; }
     .paw.down { transform: translate(-1.2px, 2.8px); transition-duration: 25ms; }
@@ -140,7 +139,7 @@
         </div>
       </section>
 
-      <figure class="panel scene" style="margin:0" aria-label="A dog, seen from the chest down, typing at a typewriter on the roof of a red doghouse, with a sign hanging on its side that reads: Gone to publisher">
+      <figure class="panel scene" style="margin:0" aria-label="A dog, seen from the chest down, typing at a typewriter on the roof of a red doghouse">
         <svg viewBox="0 -14 400 244" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
@@ -241,17 +240,6 @@
             <path class="ink" fill="none" stroke-width="2.2" stroke-linecap="round" d="M198.5 21.3c9.5.3 19 .3 28.5 0"/>
             <!-- round thigh -->
             <path class="ink" fill="none" stroke-width="1.6" d="M217 19.5c-2-9 9-16 22-15.5 12 .5 18 7 16 15"/>
-          </g>
-          <!-- hand-lettered sign hanging from a nail on the side of the doghouse -->
-          <g transform="rotate(-3 203 150)">
-            <g filter="url(#rough2)">
-              <path class="ink" fill="none" stroke-width="1.4" d="M171 148 203 134 235 148"/>
-              <path class="ink" fill="var(--wood)" stroke-width="2.2" d="M168 147c23-1.5 47-1.5 70 0 1 10 1 20 0 30-23 1.5-47 1.5-70 0-1-10-1-20 0-30z"/>
-              <path fill="var(--ink)" d="M169.6 148a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M233.6 148a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0"/>
-            </g>
-            <path fill="#555" d="M201.3 134a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0"/>
-            <text class="sign-text" x="203" y="159.5" font-size="12" text-anchor="middle">GONE TO</text>
-            <text class="sign-text" x="203" y="172.5" font-size="12" text-anchor="middle">PUBLISHER</text>
           </g>
           </g>
         </svg>
