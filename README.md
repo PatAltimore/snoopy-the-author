@@ -63,3 +63,7 @@ Lines from the 1971 collection *Snoopy and "It Was a Dark and Stormy Night"* lin
 Add `?id=N` to the site URL to preview a specific line, e.g. `?id=31`.
 
 Unofficial fan project, not affiliated with, endorsed by, or associated with Peanuts Worldwide LLC or the Schulz family. Peanuts and all related characters are (c) and (TM) Peanuts Worldwide LLC. This project quotes short lines, links to strips, and does not reproduce strip art; its illustration is original.
+
+## Icons
+
+`python tools/make_icons.py` redraws the four icon PNGs (needs Pillow). The first run downloads the Patrick Hand font into `tools/.fonts/`, which isn't committed.
