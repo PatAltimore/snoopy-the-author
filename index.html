@@ -46,6 +46,7 @@
     header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
     h1 { margin: 0; font-size: 2rem; letter-spacing: .04em; text-transform: uppercase; }
     #date { color: var(--muted); font-size: 1rem; white-space: nowrap; }
+    @media (max-width: 480px) { h1 { font-size: 1.4rem; letter-spacing: .02em; } }
 
     /* A comic strip: two panels with thick, slightly uneven ink borders. */
     .strip { display: grid; gap: 14px; }
@@ -119,7 +120,7 @@
 <body>
   <main>
     <header>
-      <h1>Snoopy the Author</h1>
+      <h1>Snoopy the world-famous author</h1>
       <span id="date"></span>
     </header>
 
