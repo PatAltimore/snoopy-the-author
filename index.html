@@ -363,70 +363,81 @@
     import { pickLine, stripDate, stripLink, completePeanuts, everySunday, bookLink, BOOK } from "./pick.js?v=7";
     const lines = await (await fetch("./lines.json", { cache: "no-cache" })).json();
     // ?id=N shows a specific line (handy for previewing); otherwise today's line.
-    const wanted = Number(new URLSearchParams(location.search).get("id"));
-    const line = lines.find(l => l.id === wanted) ?? pickLine(lines);
+    const lineFromUrl = () => lines.find(l => l.id === Number(new URLSearchParams(location.search).get("id"))) ?? pickLine(lines);
+    let line = lineFromUrl();
+    const $ = id => document.getElementById(id);
+    const show = (id, href) => { const a = $(id); a.href = href; a.hidden = false; };
 
-    // Previous / Next step through the lines in order, wrapping around at either end.
-    const at = lines.indexOf(line);
-    const go = (id, step) => document.getElementById(id).href = `?id=${lines[(at + step + lines.length) % lines.length].id}`;
-    go("prev", -1);
-    go("next", 1);
-    document.getElementById("pos").textContent = `Line ${at + 1} of ${lines.length}`;
-    if (line !== pickLine(lines)) document.getElementById("today").hidden = false;
+    // Fills in everything about a line except the typing. Called again when browsing to another line.
+    function render(line) {
+      // Previous / Next step through the lines in order, wrapping around at either end.
+      const at = lines.indexOf(line);
+      const go = (id, step) => $(id).href = `?id=${lines[(at + step + lines.length) % lines.length].id}`;
+      go("prev", -1);
+      go("next", 1);
+      $("pos").textContent = `Line ${at + 1} of ${lines.length}`;
+      $("today").hidden = line === pickLine(lines);
 
-    // Header shows when the strip ran, not today's date.
-    // Lines that first appeared in the 1971 book (no newspaper strip) show the book instead.
-    const date = stripDate(line);
-    const dateEl = document.getElementById("date");
-    if (date) {
-      dateEl.textContent = date;
-      dateEl.title = /^\d{4}-\d{2}$/.test(line.strip_date) ? "Month this strip was published" : "Date this strip was published";
-    } else if (line.book_page) {
-      dateEl.textContent = "1971 book";
-      dateEl.title = `From ${BOOK.title} (${BOOK.year})`;
-    } else {
-      dateEl.textContent = "Strip date unknown";
-    }
-    document.getElementById("kind").textContent = line.kind === "novel" ? "From the novel…" : "The world-famous author muses…";
-    document.getElementById("cite").textContent = "Peanuts by Charles M. Schulz";
-    const show = (id, href) => { const a = document.getElementById(id); a.href = href; a.hidden = false; };
-    const link = stripLink(line);
-    if (link) show("strip", link);
-    // The 1971 collection on the Internet Archive, opened at this line's page.
-    const page = bookLink(line);
-    if (page) {
-      document.getElementById("ia-title").textContent = BOOK.title;
-      document.getElementById("ia-link").href = page;
-      document.getElementById("ia").hidden = false;
-    }
-    // Point to the Complete Peanuts volume that holds this strip, via free library routes.
-    const book = completePeanuts(line);
-    if (book) {
-      document.getElementById("book-title").textContent = book.title;
-      if (book.page) document.getElementById("book-page").textContent = `, page ${book.page}`;
-      document.getElementById("book").hidden = false;
-      if (book.hoopla) {
-        show("hoopla", book.hoopla);
-        if (book.page) document.getElementById("hoopla").textContent = `See the strip on Hoopla (page ${book.page}) →`;
+      // Start from a clean slate: hide every link, then show the ones this line has.
+      for (const id of ["strip", "hoopla", "library", "ia", "book", "es"]) $(id).hidden = true;
+      $("book-page").textContent = "";
+      $("hoopla").textContent = "Read the e-book on Hoopla →";
+
+      // Header shows when the strip ran, not today's date.
+      // Lines that first appeared in the 1971 book (no newspaper strip) show the book instead.
+      const date = stripDate(line);
+      const dateEl = $("date");
+      if (date) {
+        dateEl.textContent = date;
+        dateEl.title = /^\d{4}-\d{2}$/.test(line.strip_date) ? "Month this strip was published" : "Date this strip was published";
+      } else if (line.book_page) {
+        dateEl.textContent = "1971 book";
+        dateEl.title = `From ${BOOK.title} (${BOOK.year})`;
+      } else {
+        dateEl.textContent = "Strip date unknown";
+        dateEl.title = "";
       }
-      show("library", book.library);
-    }
-    // Sunday strips are also in "Peanuts Every Sunday", which Hoopla carries for every year.
-    const sunday = everySunday(line);
-    if (sunday) {
-      document.getElementById("es-title").textContent = sunday.title;
-      document.getElementById("es-page").textContent = sunday.page;
-      document.getElementById("es").hidden = false;
-      if (!book?.hoopla || !book.page) {
-        show("hoopla", sunday.hoopla);
-        document.getElementById("hoopla").textContent = `See the Sunday strip on Hoopla (page ${sunday.page}) →`;
+      $("kind").textContent = line.kind === "novel" ? "From the novel…" : "The world-famous author muses…";
+      $("cite").textContent = "Peanuts by Charles M. Schulz";
+      const link = stripLink(line);
+      if (link) show("strip", link);
+      // The 1971 collection on the Internet Archive, opened at this line's page.
+      const page = bookLink(line);
+      if (page) {
+        $("ia-title").textContent = BOOK.title;
+        $("ia-link").href = page;
+        $("ia").hidden = false;
       }
+      // Point to the Complete Peanuts volume that holds this strip, via free library routes.
+      const book = completePeanuts(line);
+      if (book) {
+        $("book-title").textContent = book.title;
+        if (book.page) $("book-page").textContent = `, page ${book.page}`;
+        $("book").hidden = false;
+        if (book.hoopla) {
+          show("hoopla", book.hoopla);
+          if (book.page) $("hoopla").textContent = `See the strip on Hoopla (page ${book.page}) →`;
+        }
+        show("library", book.library);
+      }
+      // Sunday strips are also in "Peanuts Every Sunday", which Hoopla carries for every year.
+      const sunday = everySunday(line);
+      if (sunday) {
+        $("es-title").textContent = sunday.title;
+        $("es-page").textContent = sunday.page;
+        $("es").hidden = false;
+        if (!book?.hoopla || !book.page) {
+          show("hoopla", sunday.hoopla);
+          $("hoopla").textContent = `See the Sunday strip on Hoopla (page ${sunday.page}) →`;
+        }
+      }
+      $("line-sr").textContent = line.text;
     }
+    render(line);
 
     // Type the line onto the sheet at about 120 words per minute,
     // with synthesized typewriter sounds. Browsers only allow sound after the visitor clicks or taps,
     // so sound starts on the first interaction or via the sound button.
-    document.getElementById("line-sr").textContent = line.text;
     const el = document.getElementById("line");
     const soundBtn = document.getElementById("sound");
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -503,14 +514,21 @@
       if (audioOn()) { muted = true; saveMuted(true); showSoundBtn(); return; }
       muted = false; saveMuted(false); await enableSound();
     });
-    // Any first tap or key press on the page turns sound on (unless muted).
-    const firstTouch = () => { if (!muted) enableSound(); };
-    addEventListener("pointerdown", firstTouch, { once: true });
-    addEventListener("keydown", firstTouch, { once: true });
+    // Any tap or key press on the page turns sound on (unless muted). iPhones and iPads only let a
+    // page start sound inside a tap's touchend/click, so listen for those too, until sound is running.
+    const unlock = e => {
+      if (e.target.closest?.("#sound")) return;   // the sound button handles its own taps
+      if (muted || (ctx && ctx.state === "running")) return;
+      enableSound();
+      // Older iOS also wants a sound started during the tap; a one-sample silent buffer is enough.
+      try { const src = ctx.createBufferSource(); src.buffer = ctx.createBuffer(1, 1, 22050); src.connect(ctx.destination); src.start(0); } catch {}
+    };
+    for (const ev of ["pointerdown", "touchend", "click", "keydown"]) addEventListener(ev, unlock, { capture: true });
     if (AC) { try { ctx = new AC(); } catch {} }   // starts "running" if the browser already allows sound
     showSoundBtn();
 
-    const chars = [...line.text];
+    let chars = [...line.text];
+    let run = 0;   // bumps on each new line, so the previous line's typing stops
 
     // Where does the text wrap on the sheet? Lay the whole line out invisibly and
     // note the index of the last character on each visual line.
@@ -544,6 +562,8 @@
     }
 
     function startTyping() {
+      const me = ++run;
+      chars = [...line.text];
       const { ends, bells } = layout();
       const returns = new Set(ends.slice(0, -1));
       if (new URLSearchParams(location.search).has("debug"))
@@ -563,6 +583,7 @@
       // Each carriage return feeds the paper out of the roller a little further (it grows from inside the roller).
       const paper = document.getElementById("tw-paper");
       let paperScale = 1;
+      paper.setAttribute("transform", "");
       const feedPaper = () => {
         const from = paperScale, to = Math.min(paperScale + 0.1, 1.5), t0 = performance.now();
         paperScale = to;
@@ -576,6 +597,7 @@
 
       let i = 0;
       const tick = () => {
+        if (me !== run) return;
         const n = i, c = chars[i++];
         el.textContent += c;
         key(c === " ");
@@ -591,11 +613,32 @@
         }
         setTimeout(tick, delay);
       };
-      setTimeout(() => rest(false), 350);
+      rest(true);
+      setTimeout(() => { if (me === run) rest(false); }, 350);
       setTimeout(tick, 600);
     }
     // Wait for the typewriter font so line breaks are measured with the real glyph widths.
     (document.fonts?.ready ?? Promise.resolve()).then(startTyping);
+
+    // Previous / Next / Today's line switch lines in place instead of loading a new page, so sound
+    // that's on stays on (phones need a fresh tap to start sound on every page load).
+    function showLine(next, push) {
+      line = next;
+      if (push) history.pushState(null, "", line === pickLine(lines) ? "./" : `?id=${line.id}`);
+      render(line);
+      el.textContent = "";
+      startTyping();
+    }
+    for (const id of ["prev", "next", "today"]) {
+      $(id).addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;  // let new-tab clicks through
+        e.preventDefault();
+        const url = new URL($(id).href);
+        const target = url.searchParams.has("id") ? lines.find(l => l.id === Number(url.searchParams.get("id"))) : pickLine(lines);
+        showLine(target, true);
+      });
+    }
+    addEventListener("popstate", () => showLine(lineFromUrl(), false));
   </script>
 </body>
 </html>
