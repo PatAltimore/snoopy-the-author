@@ -430,7 +430,11 @@
     const el = document.getElementById("line");
     const soundBtn = document.getElementById("sound");
     const AC = window.AudioContext || window.webkitAudioContext;
+    // Mute is remembered in this browser, so a muted visitor stays muted on later visits.
+    const MUTE_KEY = "snoopy-typing-muted";
+    const saveMuted = on => { try { on ? localStorage.setItem(MUTE_KEY, "1") : localStorage.removeItem(MUTE_KEY); } catch {} };
     let ctx = null, muted = false;
+    try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch {}
     const audioOn = () => ctx && ctx.state === "running" && !muted;
 
     function key(soft) {
@@ -496,8 +500,8 @@
     }
     soundBtn.addEventListener("click", async e => {
       e.stopPropagation();
-      if (audioOn()) { muted = true; showSoundBtn(); return; }
-      muted = false; await enableSound();
+      if (audioOn()) { muted = true; saveMuted(true); showSoundBtn(); return; }
+      muted = false; saveMuted(false); await enableSound();
     });
     // Any first tap or key press on the page turns sound on (unless muted).
     const firstTouch = () => { if (!muted) enableSound(); };
