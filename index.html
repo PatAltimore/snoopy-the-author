@@ -85,6 +85,8 @@
       box-shadow: 2px 2px 0 var(--ink);
     }
     .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .line-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+    .line-nav .pos { color: var(--muted); font-size: .95rem; }
     [hidden] { display: none !important; }
     .meta cite { font-style: italic; }
     button.btn { font: inherit; cursor: pointer; }
@@ -124,6 +126,12 @@
       <section class="panel manuscript" aria-live="polite">
         <div class="sheet"><p id="line" aria-hidden="true"></p><span class="sr-only" id="line-sr"></span></div>
         <button class="sound-btn" id="sound" type="button" hidden>🔊 Turn on typing sound</button>
+        <nav class="line-nav" aria-label="Browse the lines">
+          <a class="btn" id="prev" rel="prev">← Previous</a>
+          <span class="pos" id="pos"></span>
+          <a class="btn" id="next" rel="next">Next →</a>
+          <a class="btn" id="today" href="./" hidden>Today's line</a>
+        </nav>
         <p class="meta" id="cite"></p>
         <div id="ia" hidden>
           <p class="meta">See it in <cite id="ia-title"></cite> (1971), free to read at the Internet Archive:</p>
@@ -356,6 +364,14 @@
     // ?id=N shows a specific line (handy for previewing); otherwise today's line.
     const wanted = Number(new URLSearchParams(location.search).get("id"));
     const line = lines.find(l => l.id === wanted) ?? pickLine(lines);
+
+    // Previous / Next step through the lines in order, wrapping around at either end.
+    const at = lines.indexOf(line);
+    const go = (id, step) => document.getElementById(id).href = `?id=${lines[(at + step + lines.length) % lines.length].id}`;
+    go("prev", -1);
+    go("next", 1);
+    document.getElementById("pos").textContent = `Line ${at + 1} of ${lines.length}`;
+    if (line !== pickLine(lines)) document.getElementById("today").hidden = false;
 
     // Header shows when the strip ran, not today's date.
     // Lines that first appeared in the 1971 book (no newspaper strip) show the book instead.
