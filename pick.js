@@ -48,16 +48,19 @@ export function bookLink(line) {
 // Vol. 1 covers 1950–1952; every later volume covers two years (Vol. 8 = 1965–1966, Vol. 25 = 1999–2000).
 // Each volume Hoopla carries (Vols. 1–8, 1950–1966), opened at its title page where a library card can borrow it.
 // Hoopla's viewer can't open at a given page, so a line also stores cp_page, the printed page number of its strip.
-const HOOPLA = "https://www.hoopladigital.com/comic/";
+// Links use /title/<id>: the Hoopla iOS app claims those addresses (universal links), so on an iPhone
+// or iPad with the app installed they open in the app, where comics can be read (Safari can't play them).
+// Other browsers are redirected to the title's web page.
+const HOOPLA = "https://www.hoopladigital.com/title/";
 const HOOPLA_VOLUMES = {
-  1: "the-complete-peanuts-vol-1-1950-1952-charles-m-schulz/12229538",
-  2: "the-complete-peanuts-vol-2-1953-1954-charles-m-schulz/12398450",
-  3: "the-complete-peanuts-vol-3-1955-1956-charles-m-schulz/13377664",
-  4: "the-complete-peanuts-vol-4-1957-1958-charles-m-schulz/12443995",
-  5: "the-complete-peanuts-vol-5-1959-1960-charles-m-schulz/13439006",
-  6: "the-complete-peanuts-vol-6-1961-1962-charles-m-schulz/13377676",
-  7: "the-complete-peanuts-vol-7-1963-1964-charles-m-schulz/13377670",
-  8: "the-complete-peanuts-vol-8-1965-1966-charles-m-schulz/13377672",
+  1: "12229538",
+  2: "12398450",
+  3: "13377664",
+  4: "12443995",
+  5: "13439006",
+  6: "13377676",
+  7: "13377670",
+  8: "13377672",
 };
 
 export function completePeanuts(line) {
@@ -94,6 +97,6 @@ export function everySunday(line) {
   return {
     title: `Peanuts Every Sunday ${start}–${end}`,
     page: line.es_page,
-    hoopla: `${HOOPLA}peanuts-every-sunday-${start}-${end}/${EVERY_SUNDAY[start]}`,
+    hoopla: HOOPLA + EVERY_SUNDAY[start],
   };
 }

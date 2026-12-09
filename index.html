@@ -360,7 +360,7 @@
   </script>
 
   <script type="module">
-    import { pickLine, stripDate, stripLink, completePeanuts, everySunday, bookLink, BOOK } from "./pick.js?v=6";
+    import { pickLine, stripDate, stripLink, completePeanuts, everySunday, bookLink, BOOK } from "./pick.js?v=7";
     const lines = await (await fetch("./lines.json", { cache: "no-cache" })).json();
     // ?id=N shows a specific line (handy for previewing); otherwise today's line.
     const wanted = Number(new URLSearchParams(location.search).get("id"));
