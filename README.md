@@ -4,6 +4,7 @@ A line from Snoopy's novel (or a miscellaneous Snoopy comment) every day.
 
 - **Site** (GitHub Pages): `index.html` shows today's line, the strip's date, and a free link to the original when one exists.
 - **Notifications**: browser Web Push. The page's "Turn on daily notifications" button subscribes the browser (on iPhone, after Add to Home Screen). A small Cloudflare Worker (`worker/`) stores the subscriptions and sends the day's line at 8 AM Pacific on a Cloudflare cron. Tapping the notification opens the site.
+- Lines run in the order of `lines.json`, one a day, and the page's Previous/Next buttons follow the same order. The novel lines keep their story order. Snoopy's musings sit between them (at most one between two novel lines), so he seems to muse while he writes. The positions were picked once with a seeded shuffle, so they don't change from day to day. A new line goes wherever it should appear; its `id` only needs to be unique.
 - The page, the worker, and `pick.js` choose the line from the UTC date, so they always agree. The worker reads `lines.json` from the live site, so editing lines needs no worker redeploy.
 
 ## Setup
