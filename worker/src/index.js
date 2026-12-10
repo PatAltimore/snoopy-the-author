@@ -37,7 +37,7 @@ export default {
       await env.SUBS.put(await keyFor(sub.endpoint), "", { metadata: sub });
       if (body.welcome) {
         const line = pickLine(await loadLines());
-        const res = await sendPush(sub, message(line, "Happiness is a notification from Snoopy!"), vapid(env));
+        const res = await sendPush(sub, message(line, "Happiness is notifications from Snoopy the author!"), vapid(env));
         if (!res.ok) return reply(502, { error: `push service said ${res.status}` });
       }
       return reply(200, { ok: true });
