@@ -311,11 +311,17 @@
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
       }).then(async r => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status); });
 
-      let reg, sub;
+      // Registering can fail on a flaky first launch of a Home Screen app, so try twice.
+      // If reading the current subscription fails, carry on as "not subscribed".
+      let reg, sub = null;
       try {
-        reg = await navigator.serviceWorker.register("sw.js");
-        sub = await reg.pushManager.getSubscription();
-      } catch (e) { say("Notifications aren't available here."); return; }
+        reg = await navigator.serviceWorker.register("sw.js").catch(() =>
+          new Promise(r => setTimeout(r, 1500)).then(() => navigator.serviceWorker.register("sw.js")));
+      } catch (e) {
+        say(`Notifications aren't available here (${e.name}: ${e.message}).`);
+        return;
+      }
+      try { sub = await reg.pushManager.getSubscription(); } catch {}
 
       const render = () => {
         btn.hidden = false;
