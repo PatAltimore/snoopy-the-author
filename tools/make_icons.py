@@ -18,7 +18,6 @@ BG = (251, 246, 233)
 RED = (245, 15, 15)
 INK = (27, 27, 27)
 GRASS = (156, 200, 78)
-CREAM = (255, 251, 240)
 SS = 4  # draw at 4x, then shrink, for smooth edges
 
 
@@ -54,14 +53,11 @@ def render(size, zoom=1.0):
     r = (dx1 - dx0) / 2
     d.ellipse(box(dx0, dtop, dx1, dtop + 2 * r), fill=INK)
     d.rectangle(box(dx0, dtop + r, dx1, by1), fill=INK)
-    # name above the door. Patrick Hand is a light face: a thin cream stroke
-    # thickens the letters, after a black outline is drawn around them.
+    # name above the door in black. Patrick Hand is a light face, so a thin
+    # stroke of the same colour thickens the letters.
     font = ImageFont.truetype(str(FONT), round(k(84)))
-    at = p(256, 264)
-    d.text(at, "Snoopy", font=font, anchor="mm", fill=INK,
-           stroke_width=round(k(9)), stroke_fill=INK)
-    d.text(at, "Snoopy", font=font, anchor="mm", fill=CREAM,
-           stroke_width=round(k(2.5)), stroke_fill=CREAM)
+    d.text(p(256, 264), "Snoopy", font=font, anchor="mm", fill=INK,
+           stroke_width=round(k(2.5)), stroke_fill=INK)
     return im.resize((size, size), Image.LANCZOS)
 
 
