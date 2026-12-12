@@ -327,7 +327,7 @@
         btn.hidden = false;
         btn.disabled = false;
         btn.textContent = sub ? "Turn off daily notifications" : "Turn on daily notifications";
-        if (Notification.permission === "denied" && !sub) say("Notifications are blocked for this site. Allow them in your browser's site settings, then try again.");
+        if (Notification.permission === "denied" && !sub) say(`Notifications are blocked for this site. Allow them in your browser's site settings, then try again. (permission: ${Notification.permission}, ${standalone ? "home screen app" : "browser tab"})`);
       };
       render();
       // Keep the server's copy in sync (it drops subscriptions the push service reports as gone).
