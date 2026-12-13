@@ -383,9 +383,9 @@
       const set = (id, text) => { document.getElementById(id).textContent = text; };
       set("story-about", story.about);
       set("story-date", stripDate({ strip_date: story.date }));
-      set("story-book", book);
+      set("story-book", story.book || book);   // a strip from another volume names its own
       set("story-page", story.es_page);
-      document.getElementById("story-link").href = hoopla;
+      document.getElementById("story-link").href = story.hoopla || hoopla;
       document.getElementById("story").hidden = false;
     }).catch(() => {});
     const lines = await (await fetch("./lines.json", { cache: "no-cache" })).json();

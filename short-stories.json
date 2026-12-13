@@ -19,6 +19,8 @@
     { "date": "1974-06-02", "es_page": 190, "about": "A friend offers to help with the writing, up close." },
     { "date": "1974-08-25", "es_page": 202, "about": "A murder mystery opens, and onlookers doubt it will pay." },
     { "date": "1974-12-22", "es_page": 219, "about": "A holiday short story about a night at the theater and a present." },
-    { "date": "1975-05-11", "es_page": 239, "about": "A Mother's Day letter." }
+    { "date": "1975-05-11", "es_page": 239, "about": "A Mother's Day letter." },
+    { "date": "1978-10-29", "es_page": 151, "about": "A friend suggests a subject for a new piece, and the author gives it a canine slant.", "book": "Every Sunday, 1976-1980", "hoopla": "https://www.hoopladigital.com/title/15170955" },
+    { "date": "1980-10-12", "es_page": 253, "about": "The advice columnist answers a dog owner with a sleeping problem.", "book": "Every Sunday, 1976-1980", "hoopla": "https://www.hoopladigital.com/title/15170955" }
   ]
 }
