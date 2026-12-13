@@ -1,0 +1,24 @@
+{
+  "book": "Every Sunday, 1971-1975",
+  "hoopla": "https://www.hoopladigital.com/title/15172038",
+  "strips": [
+    { "date": "1971-01-17", "es_page": 14, "about": "A first chapter about a change in the weather, until the weather catches up with the author." },
+    { "date": "1971-03-28", "es_page": 24, "about": "A switch from novels to short stories draws questions from a friend." },
+    { "date": "1971-05-23", "es_page": 32, "about": "A new novel gets started very slowly, with a critic reading along." },
+    { "date": "1971-07-04", "es_page": 38, "about": "A romance is interrupted by a rejection slip in the morning mail." },
+    { "date": "1972-07-30", "es_page": 94, "about": "Every good title turns out to be taken." },
+    { "date": "1972-08-27", "es_page": 98, "about": "Two characters compare how much they love each other, using geography." },
+    { "date": "1972-09-24", "es_page": 102, "about": "An advice column for dog owners, with very blunt answers." },
+    { "date": "1972-10-01", "es_page": 103, "about": "A tale of the far north runs into fact-checking." },
+    { "date": "1972-10-15", "es_page": 105, "about": "The far north tale returns with a rivalry and a love scene." },
+    { "date": "1973-08-26", "es_page": 150, "about": "A couple's romance founders on card playing." },
+    { "date": "1973-09-30", "es_page": 155, "about": "A hero's unlucky life proves hard to wrap up." },
+    { "date": "1973-12-30", "es_page": 168, "about": "A cowboy rides into a blizzard, and so does the author." },
+    { "date": "1974-01-27", "es_page": 172, "about": "A story of despair ends in a very long scream." },
+    { "date": "1974-02-10", "es_page": 174, "about": "The author gets some harsh reviews of the writing." },
+    { "date": "1974-06-02", "es_page": 190, "about": "A friend offers to help with the writing, up close." },
+    { "date": "1974-08-25", "es_page": 202, "about": "A murder mystery opens, and onlookers doubt it will pay." },
+    { "date": "1974-12-22", "es_page": 219, "about": "A holiday short story about a night at the theater and a present." },
+    { "date": "1975-05-11", "es_page": 239, "about": "A Mother's Day letter." }
+  ]
+}

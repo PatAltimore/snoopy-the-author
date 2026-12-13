@@ -261,6 +261,13 @@
 
     </div>
 
+    <section class="panel phone" id="story" hidden>
+      <h2>Short story of the day</h2>
+      <p class="meta" id="story-about"></p>
+      <p class="meta">Sunday strip of <span id="story-date"></span>, in <cite id="story-book"></cite>, page <span id="story-page"></span>.</p>
+      <p class="meta"><a class="btn" id="story-link" target="_blank" rel="noopener">Read it on Hoopla &rarr;</a></p>
+    </section>
+
     <section class="panel phone" id="phone">
       <h2>Get the daily line on your phone</h2>
       <p class="meta">Free, no app store or account. A notification arrives each morning around 8 AM Pacific; tap it to open this page.</p>
@@ -368,6 +375,19 @@
 
   <script type="module">
     import { pickLine, stripDate, stripLink, completePeanuts, everySunday, bookLink, BOOK } from "./pick.js?v=7";
+
+    // Short story of the day: one typewriter strip, described in our own words, with a link to read it.
+    // It turns over at the same UTC midnight as the daily line, and the page works without it.
+    fetch("./short-stories.json", { cache: "no-cache" }).then(r => r.json()).then(({ book, hoopla, strips }) => {
+      const story = pickLine(strips);
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      set("story-about", story.about);
+      set("story-date", stripDate({ strip_date: story.date }));
+      set("story-book", book);
+      set("story-page", story.es_page);
+      document.getElementById("story-link").href = hoopla;
+      document.getElementById("story").hidden = false;
+    }).catch(() => {});
     const lines = await (await fetch("./lines.json", { cache: "no-cache" })).json();
     // ?id=N shows a specific line (handy for previewing); otherwise today's line.
     const lineFromUrl = () => lines.find(l => l.id === Number(new URLSearchParams(location.search).get("id"))) ?? pickLine(lines);
